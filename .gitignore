@@ -1,0 +1,10 @@
+﻿# Uploaded menu photos (keep folder)
+/FOTO/menu/*
+!/FOTO/menu/.gitkeep
+/FOTO/kantin/*
+!/FOTO/kantin/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
