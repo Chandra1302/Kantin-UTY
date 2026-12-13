@@ -23,45 +23,6 @@
         });
     }
 
-    /* ---------- Dropdown kantin ---------- */
-    const dropdown = document.querySelector('.nav-dropdown');
-    if (dropdown) {
-        const button = dropdown.querySelector('.nav-dropbtn');
-
-        button?.addEventListener('click', (e) => {
-            e.preventDefault();
-            const open = dropdown.classList.toggle('is-open');
-            button.setAttribute('aria-expanded', String(open));
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!dropdown.contains(e.target)) {
-                dropdown.classList.remove('is-open');
-                button?.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                dropdown.classList.remove('is-open');
-                button?.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        /* Tombol "Pilih Kantin" membuka dropdown kantin di navbar */
-        document.querySelectorAll('[data-open-kantin]').forEach((trigger) => {
-            trigger.addEventListener('click', (event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                navMenu?.classList.add('is-open');
-                navToggle?.setAttribute('aria-expanded', 'true');
-                dropdown.classList.add('is-open');
-                button?.setAttribute('aria-expanded', 'true');
-                document.querySelector('.site-header')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-    }
-
     /* ---------- Flash message ---------- */
     document.querySelectorAll('.flash').forEach((flash) => {
         const close = flash.querySelector('.flash-close');

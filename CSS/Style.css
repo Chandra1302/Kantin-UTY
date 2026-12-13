@@ -966,6 +966,36 @@ strong {
     align-self: flex-start;
 }
 
+/* Halaman pilih kantin: kartu lebih besar dan menonjol */
+.kantin-grid-lg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.kantin-grid-lg .kantin-cover {
+    height: clamp(190px, 24vw, 250px);
+}
+
+.kantin-grid-lg .kantin-initial {
+    font-size: clamp(3rem, 6vw, 4.6rem);
+}
+
+.kantin-grid-lg .kantin-title h3 {
+    font-size: 1.3rem;
+}
+
+.kantin-number {
+    position: absolute;
+    right: 18px;
+    bottom: 8px;
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.16);
+    letter-spacing: 0.02em;
+    pointer-events: none;
+}
+
 /* =========================================================
    Fitur / langkah
    ========================================================= */
@@ -3548,6 +3578,10 @@ input[type="file"]::file-selector-button {
 
     .kantin-cover {
         height: 130px;
+    }
+
+    .kantin-grid-lg .kantin-cover {
+        height: 170px;
     }
 
     .section-head {

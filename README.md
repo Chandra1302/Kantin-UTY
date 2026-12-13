@@ -9,7 +9,8 @@ Dibuat dengan **HTML + PHP native + MySQL (XAMPP)** dan tampilan **glassmorphism
 ## Fitur
 
 **Pengunjung (tanpa login)**
-- Beranda sederhana; daftar 6 kantin (`Kantin 1` – `Kantin 6`) ada di dropdown **Kantin** pada navbar.
+- Beranda sederhana dengan tombol **Pilih Kantin** dan **Lacak Pesanan**.
+- Halaman `kantin.html` menampilkan 6 kantin (`Kantin 1` – `Kantin 6`) sebagai kartu besar; klik kartu langsung masuk ke menu kantin tersebut. Tombol **Kantin** di navbar juga membuka halaman ini.
 - Halaman menu per kantin: pilih varian (Panas/Dingin untuk minuman, Reguler untuk makanan), atur jumlah, lihat keranjang.
 - Satu keranjang hanya untuk satu kantin; pindah kantin otomatis mengosongkan keranjang.
 - Konfirmasi pesanan: nama, makan di tempat / bawa pulang, nomor meja, catatan.
@@ -76,6 +77,7 @@ Login di `login.html`. Setelah login, ganti password melalui menu **Akun** di pa
 KANTIN/
 ├── .htaccess              Membuat file .html diproses sebagai PHP
 ├── index.html             Beranda sederhana
+├── kantin.html            Pilih kantin (kartu besar) → langsung ke menu
 ├── menu.html              Menu & keranjang per kantin
 ├── keranjang.html         Proses tambah/ubah/hapus keranjang
 ├── konfirmasi.html        Form data pemesan

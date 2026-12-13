@@ -7,7 +7,6 @@ require_once __DIR__ . '/cart.php';
 $pageTitle  = $pageTitle  ?? 'Beranda';
 $activeNav  = $activeNav  ?? '';
 $bodyClass  = $bodyClass  ?? '';
-$kantinMenu = kantin_list();
 
 $admin = current_admin();
 ?>
@@ -39,19 +38,7 @@ $admin = current_admin();
         <div class="nav-menu" id="navMenu">
             <a href="index.html" class="nav-link <?= $activeNav === 'home' ? 'is-active' : '' ?>">Home</a>
 
-            <div class="nav-dropdown">
-                <button type="button" class="nav-link nav-dropbtn" aria-expanded="false" aria-haspopup="true">
-                    Kantin <span class="chev">&#9662;</span>
-                </button>
-                <div class="nav-dropdown-menu glass-strong">
-                    <?php foreach ($kantinMenu as $k): ?>
-                        <a href="menu.html?kantin=<?= e($k['slug']) ?>">
-                            <span class="mini-avatar">K<?= (int) $k['id'] ?></span>
-                            <span><?= e($k['nama']) ?></span>
-                        </a>
-                    <?php endforeach; ?>
-                </div>
-            </div>
+            <a href="kantin.html" class="nav-link <?= $activeNav === 'kantin' ? 'is-active' : '' ?>">Kantin</a>
 
             <a href="pesanan.html" class="nav-link <?= $activeNav === 'pesanan' ? 'is-active' : '' ?>">Pesanan</a>
 

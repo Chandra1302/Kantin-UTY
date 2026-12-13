@@ -64,7 +64,7 @@ $cartKantin  = cart_kantin();
 $cartAktif   = $cartKantin && (int) $cartKantin['id'] === $kantinId && $cartItems;
 
 $pageTitle = $kantin['nama'];
-$activeNav = 'menu';
+$activeNav = 'kantin';
 $bodyClass = 'menu';
 
 require __DIR__ . '/includes/header.php';
@@ -73,6 +73,8 @@ require __DIR__ . '/includes/header.php';
 <main id="konten" class="page-shell">
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="kantin.html">Kantin</a>
         <span>/</span>
         <span class="current"><?= e($kantin['nama']) ?></span>
     </nav>
@@ -99,7 +101,7 @@ require __DIR__ . '/includes/header.php';
             <label for="filter-makanan" class="btn-filter <?= !$adaMakanan ? 'is-disabled' : '' ?>">Makanan</label>
             <label for="filter-minuman" class="btn-filter <?= !$adaMinuman ? 'is-disabled' : '' ?>">Minuman</label>
         </div>
-        <a href="#" class="btn btn-sm btn-ghost" data-open-kantin>&larr; Ganti Kantin</a>
+        <a href="kantin.html" class="btn btn-sm btn-ghost">&larr; Ganti Kantin</a>
     </div>
 
     <div class="menu-layout">

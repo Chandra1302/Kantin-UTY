@@ -8,8 +8,6 @@ $pageTitle = 'Beranda';
 $activeNav = 'home';
 $bodyClass = 'home';
 
-$jumlahKantin = count(kantin_list());
-
 require __DIR__ . '/includes/header.php';
 ?>
 
@@ -19,53 +17,13 @@ require __DIR__ . '/includes/header.php';
             <span class="eyebrow">Kantin Kampus UTY</span>
             <h1>Makan enak,<br><span class="text-accent">tanpa antre.</span></h1>
             <p class="hero-lead">
-                Pilih kantin dari menu <strong>Kantin</strong> di atas, susun pesanan,
-                lalu datang dan bayar langsung di kantin. Tanpa perlu daftar akun.
+                Pilih kantin, susun pesanan, lalu datang dan bayar langsung di kantin.
+                Tanpa perlu daftar akun.
             </p>
             <div class="hero-actions">
-                <a href="#" class="btn btn-primary btn-lg" data-open-kantin>Pilih Kantin</a>
+                <a href="kantin.html" class="btn btn-primary btn-lg">Pilih Kantin</a>
                 <a href="pesanan.html" class="btn btn-glass btn-lg">Lacak Pesanan</a>
             </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <strong><?= $jumlahKantin ?></strong>
-                    <span>Kantin aktif</span>
-                </div>
-                <div class="stat">
-                    <strong>0</strong>
-                    <span>Biaya layanan</span>
-                </div>
-                <div class="stat">
-                    <strong>UTY</strong>
-                    <span>Bayar di tempat</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-steps">
-        <div class="section-head">
-            <div>
-                <span class="eyebrow">Cara pesan</span>
-                <h2>Tiga langkah, pesanan siap.</h2>
-            </div>
-        </div>
-        <div class="feature-grid">
-            <article class="feature-card glass">
-                <span class="feature-icon">&#128269;</span>
-                <h3>Pilih kantin &amp; menu</h3>
-                <p>Buka menu <strong>Kantin</strong> di navbar, lalu pilih kantin yang kamu tuju.</p>
-            </article>
-            <article class="feature-card glass">
-                <span class="feature-icon">&#128722;</span>
-                <h3>Atur jumlah pesanan</h3>
-                <p>Tentukan varian panas atau dingin, lalu sesuaikan jumlahnya.</p>
-            </article>
-            <article class="feature-card glass">
-                <span class="feature-icon">&#129534;</span>
-                <h3>Datang &amp; bayar</h3>
-                <p>Sebutkan nama pemesan di kantin, lalu bayar langsung ke kasir.</p>
-            </article>
         </div>
     </section>
 </main>

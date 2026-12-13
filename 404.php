@@ -19,7 +19,7 @@ require __DIR__ . '/includes/header.php';
         <p class="muted"><?= e($pesan) ?></p>
         <div class="notfound-actions">
             <a href="index.html" class="btn btn-primary">Kembali ke Beranda</a>
-            <a href="#" class="btn btn-glass" data-open-kantin>Pilih Kantin</a>
+            <a href="kantin.html" class="btn btn-glass">Pilih Kantin</a>
         </div>
     </section>
 </main>

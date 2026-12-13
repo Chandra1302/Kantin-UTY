@@ -10,7 +10,7 @@
             <div class="footer-links">
                 <h4>Navigasi</h4>
                 <a href="index.html">Home</a>
-                <a href="#" data-open-kantin>Pilih Kantin</a>
+                <a href="kantin.html">Pilih Kantin</a>
                 <a href="pesanan.html">Lacak Pesanan</a>
                 <a href="login.html">Login Admin</a>
             </div>

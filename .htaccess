@@ -6,6 +6,13 @@
 
 DirectoryIndex index.html index.php
 
+# Alamat lama (.php) diarahkan ke halaman .html yang baru.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /KANTIN/
+    RewriteRule ^(index|menu|keranjang|konfirmasi|sukses|pesanan|login|logout)\.php$ $1.html [R=301,L,NC]
+</IfModule>
+
 <FilesMatch "\.html$">
     SetHandler application/x-httpd-php
 </FilesMatch>
