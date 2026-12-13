@@ -43,11 +43,6 @@ function csrf_token(): string
     return $_SESSION['csrf_token'];
 }
 
-function csrf_field(): string
-{
-    return '<input type="hidden" name="_token" value="' . e(csrf_token()) . '">';
-}
-
 function verify_csrf(): void
 {
     $token = $_POST['_token'] ?? '';

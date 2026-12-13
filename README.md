@@ -16,7 +16,6 @@ Dibuat dengan **HTML + PHP native + MySQL (XAMPP)** dan tampilan **glassmorphism
 - Konfirmasi pesanan: nama, makan di tempat / bawa pulang, nomor meja, catatan.
 - Nomor antrean harian per kantin. Kode pesanan tidak dipakai; pesanan dikenali dari nama pemesan.
 - Lacak status pesanan berdasarkan nama pemesan (menampilkan pesanan terbaru dengan nama tersebut).
-- Halaman `kontak.html`: alamat, jam operasional, peta kampus, form pelacakan pesanan, dan FAQ.
 - Pembayaran dilakukan langsung di kantin.
 
 **Admin (1 akun per kantin)**
@@ -85,7 +84,6 @@ KANTIN/
 ├── proses_pesanan.php     Simpan pesanan + kurangi stok (transaksi)
 ├── sukses.html            Halaman pesanan berhasil
 ├── pesanan.html           Lacak pesanan pengunjung berdasarkan nama
-├── kontak.html            Kontak, peta kampus, dan FAQ
 ├── login.html / logout.html Autentikasi admin
 ├── 404.php                Halaman tidak ditemukan
 ├── admin/                 Panel admin per kantin (tetap PHP)

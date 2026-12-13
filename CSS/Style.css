@@ -408,69 +408,9 @@ strong {
     margin-left: 8px;
 }
 
-.nav-dropdown {
-    position: relative;
-}
-
-.nav-dropbtn .chev {
-    font-size: 0.7rem;
-    display: inline-block;
-    transition: transform 0.2s ease;
-}
-
-.nav-dropdown.is-open .nav-dropbtn .chev {
-    transform: rotate(180deg);
-}
-
-.nav-dropdown-menu {
-    position: absolute;
-    top: calc(100% + 12px);
-    left: 0;
-    width: 250px;
-    padding: 8px;
-    display: none;
-    z-index: 90;
-}
-
-.nav-dropdown.is-open .nav-dropdown-menu,
-.nav-dropdown:hover .nav-dropdown-menu {
-    display: block;
-    animation: dropIn 0.18s ease;
-}
-
 @keyframes dropIn {
     from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }
-}
-
-.nav-dropdown-menu a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 10px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--muted);
-    transition: background 0.16s ease, color 0.16s ease;
-}
-
-.nav-dropdown-menu a:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text);
-}
-
-.mini-avatar {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: rgba(251, 191, 36, 0.16);
-    color: var(--accent);
-    font-size: 0.72rem;
-    font-weight: 800;
-    flex-shrink: 0;
 }
 
 .nav-toggle {
@@ -646,14 +586,6 @@ strong {
     color: var(--muted);
 }
 
-.notice {
-    padding: 12px 16px;
-    margin-bottom: 18px;
-    border-radius: 14px;
-    font-size: 0.88rem;
-    color: var(--muted);
-}
-
 /* =========================================================
    Hero (home)
    ========================================================= */
@@ -688,102 +620,6 @@ strong {
     margin-top: 28px;
 }
 
-.hero-stats {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 34px;
-}
-
-.stat {
-    min-width: 112px;
-    padding: 12px 16px;
-    border-radius: 15px;
-    border: 1px solid var(--border);
-    background: rgba(9, 14, 27, 0.42);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.stat strong {
-    display: block;
-    font-size: 1.28rem;
-    color: var(--accent);
-    line-height: 1.2;
-}
-
-.stat span {
-    font-size: 0.78rem;
-    color: var(--muted);
-}
-
-.hero-panel {
-    padding: 24px;
-}
-
-.hero-panel-head {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.hero-steps {
-    list-style: none;
-    margin: 18px 0;
-    padding: 0;
-    display: grid;
-    gap: 16px;
-}
-
-.hero-steps li {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-}
-
-.step-num {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    background: rgba(251, 191, 36, 0.16);
-    color: var(--accent);
-    font-size: 0.82rem;
-    font-weight: 800;
-}
-
-.hero-steps strong {
-    display: block;
-    font-size: 0.95rem;
-}
-
-.hero-steps p {
-    color: var(--muted);
-    font-size: 0.84rem;
-}
-
-.hero-panel-note {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-}
-
-.hero-panel-note .muted {
-    font-size: 0.8rem;
-}
-
 /* =========================================================
    Section umum
    ========================================================= */
@@ -804,12 +640,6 @@ strong {
 
 .section-head h2 {
     font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-}
-
-.section-desc {
-    color: var(--muted);
-    max-width: 360px;
-    font-size: 0.92rem;
 }
 
 /* =========================================================
@@ -1964,13 +1794,6 @@ input[type="file"]::file-selector-button {
     letter-spacing: 0.04em;
 }
 
-.queue-code {
-    margin-top: 4px;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-}
-
 .success-meta {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2453,16 +2276,6 @@ input[type="file"]::file-selector-button {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr;
     gap: 30px;
-}
-
-.footer-brand .brand {
-    margin-bottom: 12px;
-}
-
-.footer-brand p {
-    max-width: 380px;
-    color: var(--muted);
-    font-size: 0.85rem;
 }
 
 .footer-links {
@@ -3351,10 +3164,6 @@ input[type="file"]::file-selector-button {
         padding-top: 30px;
     }
 
-    .hero-panel {
-        max-width: 520px;
-    }
-
     .kantin-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -3493,26 +3302,6 @@ input[type="file"]::file-selector-button {
         margin: 6px 0 0;
     }
 
-    .nav-dropdown-menu {
-        position: static;
-        width: 100%;
-        display: none;
-        margin-top: 6px;
-        box-shadow: none;
-    }
-
-    .nav-dropdown.is-open .nav-dropdown-menu {
-        display: block;
-    }
-
-    .nav-dropdown:hover .nav-dropdown-menu {
-        display: none;
-    }
-
-    .nav-dropdown.is-open:hover .nav-dropdown-menu {
-        display: block;
-    }
-
     .success-meta,
     .order-meta-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3528,10 +3317,6 @@ input[type="file"]::file-selector-button {
 
     .footer-inner {
         grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
     }
 
     .mobile-cart-bar {
@@ -3556,20 +3341,6 @@ input[type="file"]::file-selector-button {
         font-size: clamp(2.4rem, 11vw, 3.4rem);
     }
 
-    .hero-stats {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .stat {
-        min-width: 0;
-        padding: 10px 12px;
-    }
-
-    .stat strong {
-        font-size: 1.05rem;
-    }
-
     .kantin-grid,
     .menu-grid,
     .feature-grid {
@@ -3586,10 +3357,6 @@ input[type="file"]::file-selector-button {
 
     .section-head {
         align-items: flex-start;
-    }
-
-    .section-desc {
-        max-width: none;
     }
 
     .page-head {

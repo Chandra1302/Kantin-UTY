@@ -43,8 +43,6 @@ $admin = current_admin();
 
             <a href="pesanan.html" class="nav-link <?= $activeNav === 'pesanan' ? 'is-active' : '' ?>">Pesanan</a>
 
-            <a href="kontak.html" class="nav-link <?= $activeNav === 'kontak' ? 'is-active' : '' ?>">Kontak</a>
-
             <?php if ($admin): ?>
                 <a href="admin/index.php" class="btn btn-sm btn-primary nav-cta">Dashboard Admin</a>
             <?php else: ?>

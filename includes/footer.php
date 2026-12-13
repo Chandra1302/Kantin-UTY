@@ -11,8 +11,7 @@
             <div class="footer-links">
                 <h4>Layanan Pelanggan</h4>
                 <ul>
-                    <li><a href="kontak.html">Kontak &amp; Bantuan</a></li>
-                    <li><a href="kontak.html#faq">FAQ (Pertanyaan Umum)</a></li>
+                    <li><a href="kantin.html">Pilih Kantin</a></li>
                     <li><a href="login.html">Login Admin</a></li>
                 </ul>
             </div>
