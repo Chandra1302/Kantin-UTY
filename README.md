@@ -16,6 +16,7 @@ Dibuat dengan **HTML + PHP native + MySQL (XAMPP)** dan tampilan **glassmorphism
 - Konfirmasi pesanan: nama, makan di tempat / bawa pulang, nomor meja, catatan.
 - Nomor antrean harian per kantin. Kode pesanan tidak dipakai; pesanan dikenali dari nama pemesan.
 - Lacak status pesanan berdasarkan nama pemesan (menampilkan pesanan terbaru dengan nama tersebut).
+- Halaman `kontak.html`: alamat, jam operasional, peta kampus, form pelacakan pesanan, dan FAQ.
 - Pembayaran dilakukan langsung di kantin.
 
 **Admin (1 akun per kantin)**
@@ -84,6 +85,7 @@ KANTIN/
 ├── proses_pesanan.php     Simpan pesanan + kurangi stok (transaksi)
 ├── sukses.html            Halaman pesanan berhasil
 ├── pesanan.html           Lacak pesanan pengunjung berdasarkan nama
+├── kontak.html            Kontak, peta kampus, dan FAQ
 ├── login.html / logout.html Autentikasi admin
 ├── 404.php                Halaman tidak ditemukan
 ├── admin/                 Panel admin per kantin (tetap PHP)
@@ -96,7 +98,8 @@ KANTIN/
 │   └── _footer.php        Layout bawah admin
 ├── config/                Konfigurasi & koneksi PDO
 ├── includes/              Helper, auth, keranjang, header/footer
-├── CSS/Style.css          Tema glassmorphism
+├── CSS/Style.css          Tema glassmorphism (komponen & layout)
+├── CSS/Tema.css           Lapisan tampilan hangat ala referensi Responsi
 ├── JS/app.js              Navigasi, stepper, varian, konfirmasi
 ├── FOTO/UTY.jpeg          Background
 ├── FOTO/menu/             Upload foto menu
@@ -110,6 +113,7 @@ KANTIN/
 
 - **Varian**: disimpan di tabel `menu_varian` (`Panas`, `Dingin`, `Reguler`). Harga dan stok bisa berbeda per varian.
 - **HTML + PHP**: halaman publik berekstensi `.html`, tetapi `SetHandler application/x-httpd-php` di `.htaccess` membuat PHP tetap berjalan di dalamnya.
+- **Tampilan**: `CSS/Style.css` menyimpan komponen dan layout; `CSS/Tema.css` memuat palet gelap-hangat, aksen emas, hero foto, kartu menu, dan footer tiga kolom mengikuti referensi `Responsi`. Ubah warna utama lewat variabel `--accent` di `Tema.css`.
 - **Antrean**: nomor per kantin per hari, dibuat di dalam transaksi dengan `SELECT ... FOR UPDATE` agar tidak bentrok.
 - **Identitas pesanan**: tidak ada kode pesanan. Pengunjung melacak pesanan dengan nama pemesan; jika ada nama yang sama, sistem menampilkan pesanan terbaru.
 - **Stok**: dikurangi saat pesanan dibuat dan dikembalikan saat pesanan dibatalkan admin.

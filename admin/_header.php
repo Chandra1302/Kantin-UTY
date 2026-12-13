@@ -17,6 +17,7 @@ $kantinAdmin = get_kantin((int) $admin['kantin_id']);
     <title><?= e($pageTitle) ?> - Admin <?= e(APP_NAME) ?></title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fbbf24'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%231f1300'%3EK%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="../CSS/Style.css">
+    <link rel="stylesheet" href="../CSS/Tema.css">
     <script src="../JS/app.js" defer></script>
 </head>
 <body class="page-admin">

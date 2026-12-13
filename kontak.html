@@ -1,0 +1,92 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/includes/functions.php';
+
+$pageTitle = 'Kontak';
+$activeNav = 'kontak';
+$bodyClass = 'kontak';
+
+require __DIR__ . '/includes/header.php';
+?>
+
+<main id="konten" class="contact-main">
+    <section class="contact-header">
+        <span class="eyebrow">Hubungi kami</span>
+        <h2>Butuh Bantuan?</h2>
+        <p class="muted">Lacak pesanan, cek informasi kantin, atau temukan lokasi kampus kami.</p>
+    </section>
+
+    <section class="contact-layout">
+        <aside class="contact-info">
+            <div class="info-box glass">
+                <h3>Alamat Kami</h3>
+                <p>Kampus Universitas Teknologi Yogyakarta<br>
+                   Jl. Siliwangi (Ringroad Utara), Jombor,<br>
+                   Sleman, D.I. Yogyakarta</p>
+            </div>
+            <div class="info-box glass">
+                <h3>Jam Operasional</h3>
+                <p>Senin - Jumat: 07.00 - 17.00<br>
+                   Sabtu - Minggu: mengikuti jam kantin</p>
+            </div>
+            <div class="info-box glass">
+                <h3>Kontak</h3>
+                <p>Email: kantin@uty.ac.id<br>
+                   Pembayaran: langsung di kantin</p>
+            </div>
+
+            <div class="map-placeholder">
+                <a href="https://www.google.com/maps/search/?api=1&query=Universitas+Teknologi+Yogyakarta"
+                   target="_blank" rel="noopener" title="Buka di Google Maps">
+                    <span class="map-grid" aria-hidden="true"></span>
+                    <span class="map-pin">KANTIN UTY</span>
+                    <span class="map-overlay">Buka Google Maps</span>
+                </a>
+            </div>
+        </aside>
+
+        <article class="reservation-form">
+            <form method="get" action="pesanan.html">
+                <span class="eyebrow">Lacak pesanan</span>
+                <h3>Cek Status Pesanan</h3>
+                <p class="muted">Masukkan nama yang dipakai saat memesan. Pesanan terbaru dengan nama tersebut akan ditampilkan.</p>
+
+                <label for="nama">Nama Pemesan</label>
+                <input type="text" id="nama" name="nama" required placeholder="Nama saat memesan">
+
+                <button type="submit" class="btn-submit">Cari Pesanan</button>
+            </form>
+
+            <div class="contact-note">
+                <strong>Punya pertanyaan lain?</strong>
+                <p class="muted">Hubungi admin kantin yang kamu tuju saat datang, atau cek halaman <a href="kantin.html">Menu Kami</a> untuk melihat pilihan kantin.</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="section faq-section" id="faq">
+        <div class="section-head section-head-center">
+            <div>
+                <span class="eyebrow">FAQ</span>
+                <h2>Pertanyaan yang sering ditanyakan</h2>
+            </div>
+        </div>
+        <div class="faq-grid">
+            <details class="faq-item glass">
+                <summary>Apakah harus punya akun untuk memesan?</summary>
+                <p>Tidak. Kamu bisa langsung memesan sebagai tamu tanpa daftar atau login.</p>
+            </details>
+            <details class="faq-item glass">
+                <summary>Bagaimana cara membayar pesanan?</summary>
+                <p>Pembayaran dilakukan langsung di kantin. Sebutkan nama pemesan ke kasir, lalu bayar di tempat.</p>
+            </details>
+            <details class="faq-item glass">
+                <summary>Bisakah memesan dari lebih dari satu kantin?</summary>
+                <p>Satu keranjang hanya untuk satu kantin. Selesaikan pesanan dulu, lalu pilih kantin lain untuk pesanan berikutnya.</p>
+            </details>
+        </div>
+    </section>
+</main>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>
