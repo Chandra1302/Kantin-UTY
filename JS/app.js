@@ -47,6 +47,19 @@
                 button?.setAttribute('aria-expanded', 'false');
             }
         });
+
+        /* Tombol "Pilih Kantin" membuka dropdown kantin di navbar */
+        document.querySelectorAll('[data-open-kantin]').forEach((trigger) => {
+            trigger.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                navMenu?.classList.add('is-open');
+                navToggle?.setAttribute('aria-expanded', 'true');
+                dropdown.classList.add('is-open');
+                button?.setAttribute('aria-expanded', 'true');
+                document.querySelector('.site-header')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
     }
 
     /* ---------- Flash message ---------- */

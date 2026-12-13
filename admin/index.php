@@ -129,7 +129,7 @@ $stokMenipis = $stmt->fetchAll();
                         <span class="queue-mini">#<?= str_pad((string) (int) $p['nomor_antrean'], 3, '0', STR_PAD_LEFT) ?></span>
                         <div class="admin-list-main">
                             <strong><?= e($p['nama_pemesan']) ?></strong>
-                            <span class="muted"><?= e($p['kode']) ?> &middot; <?= (int) $p['jumlah_item'] ?> item</span>
+                            <span class="muted"><?= (int) $p['jumlah_item'] ?> item &middot; #<?= str_pad((string) (int) $p['nomor_antrean'], 3, '0', STR_PAD_LEFT) ?></span>
                         </div>
                         <div class="admin-list-right">
                             <strong><?= rupiah((int) $p['total']) ?></strong>

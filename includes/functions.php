@@ -91,9 +91,9 @@ function logout_admin(): void
 
 /**
  * Wajib login admin. Halaman admin berada di folder /admin,
- * sehingga default redirect adalah ../login.php.
+ * sehingga default redirect adalah ../login.html.
  */
-function require_admin(string $loginUrl = '../login.php'): array
+function require_admin(string $loginUrl = '../login.html'): array
 {
     if (!is_admin_logged_in()) {
         flash('error', 'Silakan login sebagai admin terlebih dahulu.');
@@ -270,20 +270,6 @@ function hapus_foto_menu(?string $path): void
             @unlink($file);
         }
     }
-}
-
-/* =========================================================
- *  Kode pesanan
- * ========================================================= */
-
-function buat_kode_pesanan(int $kantinId, string $tanggal, int $antrean): string
-{
-    return sprintf(
-        'K%d-%s-%03d',
-        $kantinId,
-        date('Ymd', strtotime($tanggal)),
-        $antrean
-    );
 }
 
 /**

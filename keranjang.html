@@ -5,14 +5,14 @@ require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/cart.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('index.php');
+    redirect('index.html');
 }
 
 verify_csrf();
 
 $action = $_POST['action'] ?? '';
 $back   = preg_replace('/[^a-z0-9\-]/', '', (string) ($_POST['back'] ?? ''));
-$tujuan = $back !== '' ? 'menu.php?kantin=' . $back . '#keranjang' : 'index.php';
+$tujuan = $back !== '' ? 'menu.html?kantin=' . $back . '#keranjang' : 'index.html';
 
 switch ($action) {
     case 'add':

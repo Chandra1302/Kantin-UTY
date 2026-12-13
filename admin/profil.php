@@ -11,7 +11,7 @@ $user = $stmt->fetch();
 
 if (!$user) {
     logout_admin();
-    redirect('../login.php');
+    redirect('../login.html');
 }
 
 $errors = [];

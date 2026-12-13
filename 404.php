@@ -18,8 +18,8 @@ require __DIR__ . '/includes/header.php';
         <h1>Ups, tidak ditemukan.</h1>
         <p class="muted"><?= e($pesan) ?></p>
         <div class="notfound-actions">
-            <a href="index.php" class="btn btn-primary">Kembali ke Beranda</a>
-            <a href="index.php#pilih-kantin" class="btn btn-glass">Pilih Kantin</a>
+            <a href="index.html" class="btn btn-primary">Kembali ke Beranda</a>
+            <a href="#" class="btn btn-glass" data-open-kantin>Pilih Kantin</a>
         </div>
     </section>
 </main>

@@ -3,34 +3,32 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/functions.php';
 
-$kode = isset($_GET['kode']) ? trim((string) $_GET['kode']) : '';
 $nama = isset($_GET['nama']) ? trim((string) $_GET['nama']) : '';
 
-$pesanan = null;
-$items   = [];
+$pesanan   = null;
+$items     = [];
 $pesanCari = '';
 
-if ($kode !== '' || $nama !== '') {
-    if ($kode === '' || $nama === '') {
-        $pesanCari = 'Isi kode pesanan dan nama pemesan untuk melacak.';
-    } else {
-        $stmt = db()->prepare(
-            'SELECT p.*, k.nama AS kantin_nama, k.slug AS kantin_slug
-               FROM pesanan p
-               JOIN kantin k ON k.id = p.kantin_id
-              WHERE p.kode = ? AND p.nama_pemesan = ?
-              LIMIT 1'
-        );
-        $stmt->execute([$kode, $nama]);
-        $pesanan = $stmt->fetch();
+if ($nama !== '') {
+    // Karena kode pesanan sudah dihapus, pesanan dicari berdasarkan nama.
+    // Jika ada beberapa pesanan dengan nama yang sama, tampilkan yang terbaru.
+    $stmt = db()->prepare(
+        'SELECT p.*, k.nama AS kantin_nama, k.slug AS kantin_slug
+           FROM pesanan p
+           JOIN kantin k ON k.id = p.kantin_id
+          WHERE p.nama_pemesan = ?
+          ORDER BY p.created_at DESC, p.id DESC
+          LIMIT 1'
+    );
+    $stmt->execute([$nama]);
+    $pesanan = $stmt->fetch();
 
-        if ($pesanan) {
-            $stmt = db()->prepare('SELECT * FROM pesanan_item WHERE pesanan_id = ? ORDER BY id ASC');
-            $stmt->execute([(int) $pesanan['id']]);
-            $items = $stmt->fetchAll();
-        } else {
-            $pesanCari = 'Pesanan tidak ditemukan. Periksa kembali kode dan nama pemesan.';
-        }
+    if ($pesanan) {
+        $stmt = db()->prepare('SELECT * FROM pesanan_item WHERE pesanan_id = ? ORDER BY id ASC');
+        $stmt->execute([(int) $pesanan['id']]);
+        $items = $stmt->fetchAll();
+    } else {
+        $pesanCari = 'Pesanan dengan nama tersebut tidak ditemukan. Pastikan nama sama seperti saat memesan.';
     }
 }
 
@@ -51,17 +49,12 @@ $indexStatus = $pesanan ? array_search($pesanan['status'], $langkah, true) : fal
         <div>
             <span class="eyebrow">Lacak pesanan</span>
             <h1>Status Pesanan</h1>
-            <p class="muted">Masukkan kode pesanan dan nama pemesan yang dipakai saat memesan.</p>
+            <p class="muted">Masukkan nama pemesan yang dipakai saat memesan. Pesanan terbaru dengan nama tersebut akan ditampilkan.</p>
         </div>
     </header>
 
-    <form method="get" action="pesanan.php" class="search-card glass">
-        <div class="search-grid">
-            <div class="field">
-                <label for="kode">Kode Pesanan</label>
-                <input type="text" id="kode" name="kode" placeholder="Contoh: K1-20261211-001"
-                       value="<?= e($kode) ?>" required>
-            </div>
+    <form method="get" action="pesanan.html" class="search-card glass">
+        <div class="search-grid is-single">
             <div class="field">
                 <label for="namaCari">Nama Pemesan</label>
                 <input type="text" id="namaCari" name="nama" placeholder="Nama saat memesan"
@@ -83,8 +76,8 @@ $indexStatus = $pesanan ? array_search($pesanan['status'], $langkah, true) : fal
             <div class="order-result-head">
                 <div>
                     <span class="eyebrow"><?= e($pesanan['kantin_nama']) ?></span>
-                    <h2><?= e($pesanan['kode']) ?></h2>
-                    <p class="muted">Atas nama <?= e($pesanan['nama_pemesan']) ?> &middot; <?= e(date('d M Y, H:i', strtotime($pesanan['created_at']))) ?> WIB</p>
+                    <h2>Pesanan atas nama <?= e($pesanan['nama_pemesan']) ?></h2>
+                    <p class="muted">Dibuat <?= e(date('d M Y, H:i', strtotime($pesanan['created_at']))) ?> WIB</p>
                 </div>
                 <div class="order-badges">
                     <span class="<?= e(kelas_status($pesanan['status'])) ?>"><?= e(label_status($pesanan['status'])) ?></span>
@@ -146,8 +139,8 @@ $indexStatus = $pesanan ? array_search($pesanan['status'], $langkah, true) : fal
             </div>
 
             <div class="order-result-actions">
-                <a href="menu.php?kantin=<?= e($pesanan['kantin_slug']) ?>" class="btn btn-glass btn-sm">Pesan Lagi</a>
-                <a href="pesanan.php?kode=<?= e(urlencode($pesanan['kode'])) ?>&nama=<?= e(urlencode($pesanan['nama_pemesan'])) ?>"
+                <a href="menu.html?kantin=<?= e($pesanan['kantin_slug']) ?>" class="btn btn-glass btn-sm">Pesan Lagi</a>
+                <a href="pesanan.html?nama=<?= e(urlencode($pesanan['nama_pemesan'])) ?>"
                    class="btn btn-outline btn-sm">Muat Ulang Status</a>
             </div>
         </section>
@@ -158,9 +151,14 @@ $indexStatus = $pesanan ? array_search($pesanan['status'], $langkah, true) : fal
             <h2>Pesanan Terakhir di Perangkat Ini</h2>
             <div class="history-list">
                 <?php foreach (array_reverse($riwayat) as $r): ?>
-                    <a class="history-item" href="pesanan.php?kode=<?= e(urlencode($r['kode'])) ?>&nama=<?= e(urlencode($r['nama'])) ?>">
-                        <span class="history-code"><?= e($r['kode']) ?></span>
-                        <span class="muted"><?= e($r['kantin']) ?> &middot; <?= e($r['nama']) ?></span>
+                    <a class="history-item" href="pesanan.html?nama=<?= e(urlencode($r['nama'])) ?>">
+                        <span class="history-code"><?= e($r['nama']) ?></span>
+                        <span class="muted">
+                            <?= e($r['kantin']) ?>
+                            <?php if (!empty($r['waktu'])): ?>
+                                &middot; <?= e(date('d M Y, H:i', strtotime($r['waktu']))) ?> WIB
+                            <?php endif; ?>
+                        </span>
                         <span class="history-arrow">&rarr;</span>
                     </a>
                 <?php endforeach; ?>

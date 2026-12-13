@@ -98,7 +98,6 @@ CREATE TABLE menu_varian (
 -- ---------------------------------------------------------
 CREATE TABLE pesanan (
   id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  kode           VARCHAR(40) NOT NULL,
   nomor_antrean  INT UNSIGNED NOT NULL,
   kantin_id      INT UNSIGNED NOT NULL,
   nama_pemesan   VARCHAR(100) NOT NULL,
@@ -114,10 +113,10 @@ CREATE TABLE pesanan (
   updated_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
                  ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uniq_pesanan_kode (kode),
   UNIQUE KEY uniq_antrean_harian (kantin_id, tanggal, nomor_antrean),
   KEY idx_pesanan_kantin (kantin_id),
   KEY idx_pesanan_status (status),
+  KEY idx_pesanan_nama (nama_pemesan),
   CONSTRAINT fk_pesanan_kantin FOREIGN KEY (kantin_id)
     REFERENCES kantin (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

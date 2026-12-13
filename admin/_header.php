@@ -56,10 +56,10 @@ $kantinAdmin = get_kantin((int) $admin['kantin_id']);
 
             <div class="admin-nav-sep"></div>
 
-            <a href="../index.php" class="admin-nav-link">
+            <a href="../index.html" class="admin-nav-link">
                 <span class="admin-nav-icon">&#8599;</span> Lihat Situs
             </a>
-            <a href="../logout.php" class="admin-nav-link admin-nav-logout">
+            <a href="../logout.html" class="admin-nav-link admin-nav-logout">
                 <span class="admin-nav-icon">&#10005;</span> Keluar
             </a>
         </nav>
@@ -85,8 +85,8 @@ $kantinAdmin = get_kantin((int) $admin['kantin_id']);
                 </div>
             </div>
             <div class="admin-head-actions">
-                <a href="../index.php" class="btn btn-sm btn-ghost">Lihat Situs</a>
-                <a href="../logout.php" class="btn btn-sm btn-outline">Keluar</a>
+                <a href="../index.html" class="btn btn-sm btn-ghost">Lihat Situs</a>
+                <a href="../logout.html" class="btn btn-sm btn-outline">Keluar</a>
             </div>
         </header>
 

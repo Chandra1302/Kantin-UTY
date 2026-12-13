@@ -27,7 +27,7 @@ $admin = current_admin();
 
 <header class="site-header">
     <nav class="navbar glass" aria-label="Navigasi utama">
-        <a class="brand" href="index.php">
+        <a class="brand" href="index.html">
             <span class="brand-mark">K</span>
             <span class="brand-text">KANTIN <strong>UTY</strong></span>
         </a>
@@ -37,7 +37,7 @@ $admin = current_admin();
         </button>
 
         <div class="nav-menu" id="navMenu">
-            <a href="index.php" class="nav-link <?= $activeNav === 'home' ? 'is-active' : '' ?>">Home</a>
+            <a href="index.html" class="nav-link <?= $activeNav === 'home' ? 'is-active' : '' ?>">Home</a>
 
             <div class="nav-dropdown">
                 <button type="button" class="nav-link nav-dropbtn" aria-expanded="false" aria-haspopup="true">
@@ -45,7 +45,7 @@ $admin = current_admin();
                 </button>
                 <div class="nav-dropdown-menu glass-strong">
                     <?php foreach ($kantinMenu as $k): ?>
-                        <a href="menu.php?kantin=<?= e($k['slug']) ?>">
+                        <a href="menu.html?kantin=<?= e($k['slug']) ?>">
                             <span class="mini-avatar">K<?= (int) $k['id'] ?></span>
                             <span><?= e($k['nama']) ?></span>
                         </a>
@@ -53,12 +53,12 @@ $admin = current_admin();
                 </div>
             </div>
 
-            <a href="pesanan.php" class="nav-link <?= $activeNav === 'pesanan' ? 'is-active' : '' ?>">Pesanan</a>
+            <a href="pesanan.html" class="nav-link <?= $activeNav === 'pesanan' ? 'is-active' : '' ?>">Pesanan</a>
 
             <?php if ($admin): ?>
                 <a href="admin/index.php" class="btn btn-sm btn-primary nav-cta">Dashboard Admin</a>
             <?php else: ?>
-                <a href="login.php" class="btn btn-sm btn-ghost nav-cta">Login Admin</a>
+                <a href="login.html" class="btn btn-sm btn-ghost nav-cta">Login Admin</a>
             <?php endif; ?>
         </div>
     </nav>

@@ -1,0 +1,11 @@
+# =========================================================
+#  KANTIN UTY - Apache
+#  Halaman publik memakai ekstensi .html, tetapi tetap
+#  diproses oleh PHP agar bisa terhubung ke database.
+# =========================================================
+
+DirectoryIndex index.html index.php
+
+<FilesMatch "\.html$">
+    SetHandler application/x-httpd-php
+</FilesMatch>

@@ -9,7 +9,7 @@ $kantin = cart_kantin();
 
 if (!$items || !$kantin) {
     flash('info', 'Keranjang masih kosong. Pilih menu terlebih dahulu.');
-    redirect('index.php#pilih-kantin');
+    redirect('index.html');
 }
 
 $kantinId = (int) $kantin['id'];
@@ -54,9 +54,9 @@ require __DIR__ . '/includes/header.php';
 
 <main id="konten" class="page-shell page-narrow">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.php">Home</a>
+        <a href="index.html">Home</a>
         <span>/</span>
-        <a href="menu.php?kantin=<?= e($kantin['slug']) ?>"><?= e($kantin['nama']) ?></a>
+        <a href="menu.html?kantin=<?= e($kantin['slug']) ?>"><?= e($kantin['nama']) ?></a>
         <span>/</span>
         <span class="current">Konfirmasi</span>
     </nav>
@@ -67,7 +67,7 @@ require __DIR__ . '/includes/header.php';
             <h1>Konfirmasi Pesanan</h1>
             <p class="muted">Lengkapi data pemesan. Pesanan akan diteruskan ke <?= e($kantin['nama']) ?>.</p>
         </div>
-        <a href="menu.php?kantin=<?= e($kantin['slug']) ?>" class="btn btn-sm btn-ghost">&larr; Kembali ke Menu</a>
+        <a href="menu.html?kantin=<?= e($kantin['slug']) ?>" class="btn btn-sm btn-ghost">&larr; Kembali ke Menu</a>
     </header>
 
     <?php if ($masalah): ?>
@@ -127,7 +127,7 @@ require __DIR__ . '/includes/header.php';
                     <span class="pay-icon">&#128179;</span>
                     <div>
                         <strong>Bayar langsung di kantin</strong>
-                        <p>Tunjukkan kode pesanan saat mengambil pesanan, lalu bayar ke kasir <?= e($kantin['nama']) ?>.</p>
+                        <p>Sebutkan nama pemesan saat mengambil pesanan, lalu bayar ke kasir <?= e($kantin['nama']) ?>.</p>
                     </div>
                 </div>
             </div>
@@ -179,7 +179,7 @@ require __DIR__ . '/includes/header.php';
                 <span>Pesanan diproses setelah dikonfirmasi</span>
             </div>
             <?php if ($masalah): ?>
-                <a href="menu.php?kantin=<?= e($kantin['slug']) ?>#keranjang" class="btn btn-outline btn-block btn-sm">
+                <a href="menu.html?kantin=<?= e($kantin['slug']) ?>#keranjang" class="btn btn-outline btn-block btn-sm">
                     Sesuaikan Pesanan
                 </a>
             <?php endif; ?>

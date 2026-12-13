@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdo->commit();
 
-            flash('success', 'Status pesanan ' . $pesanan['kode'] . ' diubah menjadi ' . label_status($baru) . '.');
+            flash('success', 'Status pesanan atas nama ' . $pesanan['nama_pemesan'] . ' diubah menjadi ' . label_status($baru) . '.');
         } catch (Throwable $ex) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = db()->prepare('UPDATE pesanan SET status_bayar = ? WHERE id = ? AND kantin_id = ?');
         $stmt->execute([$bayar, $pesananId, $kantinId]);
 
-        flash('success', 'Status pembayaran ' . $pesanan['kode'] . ' diperbarui.');
+        flash('success', 'Status pembayaran pesanan atas nama ' . $pesanan['nama_pemesan'] . ' diperbarui.');
         redirect('pesanan.php?id=' . $pesananId);
     }
 
@@ -112,9 +112,8 @@ if (in_array($filterStatus, $statusValid, true)) {
 }
 
 if ($filterQ !== '') {
-    $where[]  = '(p.kode LIKE ? OR p.nama_pemesan LIKE ?)';
+    $where[]  = 'p.nama_pemesan LIKE ?';
     $like     = '%' . $filterQ . '%';
-    $params[] = $like;
     $params[] = $like;
 }
 
@@ -181,7 +180,7 @@ require __DIR__ . '/_header.php';
         <section class="admin-card glass">
             <div class="admin-card-head">
                 <div>
-                    <h2><?= e($detail['kode']) ?></h2>
+                    <h2>Pesanan atas nama <?= e($detail['nama_pemesan']) ?></h2>
                     <span class="muted">Dibuat <?= e(date('d M Y, H:i', strtotime($detail['created_at']))) ?> WIB</span>
                 </div>
                 <span class="queue-mini queue-mini-lg">#<?= str_pad((string) (int) $detail['nomor_antrean'], 3, '0', STR_PAD_LEFT) ?></span>
@@ -305,7 +304,7 @@ require __DIR__ . '/_header.php';
     <form method="get" action="pesanan.php" class="admin-filter glass">
         <div class="field">
             <label for="q">Cari</label>
-            <input type="text" id="q" name="q" placeholder="Kode pesanan atau nama" value="<?= e($filterQ) ?>">
+            <input type="text" id="q" name="q" placeholder="Nama pemesan" value="<?= e($filterQ) ?>">
         </div>
         <div class="field">
             <label for="status">Status</label>
@@ -344,7 +343,7 @@ require __DIR__ . '/_header.php';
                 <thead>
                     <tr>
                         <th>Antrean</th>
-                        <th>Kode / Pemesan</th>
+                        <th>Pemesan</th>
                         <th>Tipe</th>
                         <th>Item</th>
                         <th>Total</th>
@@ -359,8 +358,7 @@ require __DIR__ . '/_header.php';
                         <tr>
                             <td><span class="queue-mini">#<?= str_pad((string) (int) $p['nomor_antrean'], 3, '0', STR_PAD_LEFT) ?></span></td>
                             <td>
-                                <strong><?= e($p['kode']) ?></strong>
-                                <span class="muted table-desc"><?= e($p['nama_pemesan']) ?></span>
+                                <strong><?= e($p['nama_pemesan']) ?></strong>
                             </td>
                             <td>
                                 <span class="muted"><?= e(label_tipe($p['tipe'])) ?></span>

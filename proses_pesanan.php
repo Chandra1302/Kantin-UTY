@@ -5,7 +5,7 @@ require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/cart.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('index.php');
+    redirect('index.html');
 }
 
 verify_csrf();
@@ -15,7 +15,7 @@ $kantin = cart_kantin();
 
 if (!$items || !$kantin) {
     flash('error', 'Keranjang kosong. Silakan pilih menu terlebih dahulu.');
-    redirect('index.php#pilih-kantin');
+    redirect('index.html');
 }
 
 $nama    = trim((string) ($_POST['nama'] ?? ''));
@@ -43,7 +43,7 @@ if (mb_strlen($catatan) > 500) {
 
 if ($error) {
     flash('error', implode(' ', $error));
-    redirect('konfirmasi.php');
+    redirect('konfirmasi.html');
 }
 
 $kantinId = (int) $kantin['id'];
@@ -142,16 +142,13 @@ try {
     $stmt->execute([$kantinId, $tanggal]);
     $nomorAntrean = (int) $stmt->fetchColumn();
 
-    $kode = buat_kode_pesanan($kantinId, $tanggal, $nomorAntrean);
-
     $stmt = $pdo->prepare(
         'INSERT INTO pesanan
-            (kode, nomor_antrean, kantin_id, nama_pemesan, tipe, no_meja, catatan, total, status, status_bayar, tanggal)
+            (nomor_antrean, kantin_id, nama_pemesan, tipe, no_meja, catatan, total, status, status_bayar, tanggal)
          VALUES
-            (?, ?, ?, ?, ?, ?, ?, ?, "menunggu", "belum", ?)'
+            (?, ?, ?, ?, ?, ?, ?, "menunggu", "belum", ?)'
     );
     $stmt->execute([
-        $kode,
         $nomorAntrean,
         $kantinId,
         $nama,
@@ -196,14 +193,18 @@ try {
     $pdo->commit();
 
     cart_clear();
-    $_SESSION['last_order_code'] = $kode;
+    $_SESSION['last_order_id'] = $pesananId;
     $_SESSION['last_order_name'] = $nama;
 
     $riwayat = $_SESSION['my_orders'] ?? [];
-    $riwayat[] = ['kode' => $kode, 'nama' => $nama, 'kantin' => $kantinDb['nama']];
+    $riwayat[] = [
+        'nama'   => $nama,
+        'kantin' => $kantinDb['nama'],
+        'waktu'  => date('Y-m-d H:i:s'),
+    ];
     $_SESSION['my_orders'] = array_slice($riwayat, -5);
 
-    redirect('sukses.php?kode=' . urlencode($kode));
+    redirect('sukses.html');
 } catch (Throwable $ex) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
@@ -211,5 +212,5 @@ try {
 
     $pesan = APP_DEBUG ? $ex->getMessage() : 'Pesanan gagal diproses. Silakan coba lagi.';
     flash('error', $pesan);
-    redirect('konfirmasi.php');
+    redirect('konfirmasi.html');
 }

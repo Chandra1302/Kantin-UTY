@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/cart.php';
 $slug = isset($_GET['kantin']) ? trim((string) $_GET['kantin']) : '';
 
 if ($slug === '') {
-    redirect('index.php#pilih-kantin');
+    redirect('index.html');
 }
 
 $kantin = get_kantin_by_slug($slug);
@@ -72,9 +72,7 @@ require __DIR__ . '/includes/header.php';
 
 <main id="konten" class="page-shell">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.php">Home</a>
-        <span>/</span>
-        <a href="index.php#pilih-kantin">Kantin</a>
+        <a href="index.html">Home</a>
         <span>/</span>
         <span class="current"><?= e($kantin['nama']) ?></span>
     </nav>
@@ -101,7 +99,7 @@ require __DIR__ . '/includes/header.php';
             <label for="filter-makanan" class="btn-filter <?= !$adaMakanan ? 'is-disabled' : '' ?>">Makanan</label>
             <label for="filter-minuman" class="btn-filter <?= !$adaMinuman ? 'is-disabled' : '' ?>">Minuman</label>
         </div>
-        <a href="index.php#pilih-kantin" class="btn btn-sm btn-ghost">&larr; Ganti Kantin</a>
+        <a href="#" class="btn btn-sm btn-ghost" data-open-kantin>&larr; Ganti Kantin</a>
     </div>
 
     <div class="menu-layout">
@@ -111,7 +109,7 @@ require __DIR__ . '/includes/header.php';
                     <div class="empty-icon">&#127858;</div>
                     <h3>Belum ada menu di <?= e($kantin['nama']) ?></h3>
                     <p>Menu masih kosong. Admin kantin dapat menambahkan menu melalui halaman login admin.</p>
-                    <a href="login.php" class="btn btn-sm btn-outline">Login Admin</a>
+                    <a href="login.html" class="btn btn-sm btn-outline">Login Admin</a>
                 </div>
             <?php else: ?>
                 <div class="menu-grid">
@@ -132,7 +130,7 @@ require __DIR__ . '/includes/header.php';
                             }
                         }
                         ?>
-                        <form method="post" action="keranjang.php"
+                        <form method="post" action="keranjang.html"
                               class="menu-card glass item-<?= e($m['kategori']) ?><?= $totalStok < 1 ? ' is-soldout' : '' ?>"
                               data-menu-form>
                             <input type="hidden" name="_token" value="<?= e(csrf_token()) ?>">
@@ -243,7 +241,7 @@ require __DIR__ . '/includes/header.php';
                             <div class="cart-item-body">
                                 <div class="cart-item-top">
                                     <strong><?= e($item['nama']) ?></strong>
-                                    <form method="post" action="keranjang.php" class="inline-form">
+                                    <form method="post" action="keranjang.html" class="inline-form">
                                         <input type="hidden" name="_token" value="<?= e(csrf_token()) ?>">
                                         <input type="hidden" name="action" value="remove">
                                         <input type="hidden" name="varian_id" value="<?= (int) $item['varian_id'] ?>">
@@ -255,7 +253,7 @@ require __DIR__ . '/includes/header.php';
 
                                 <div class="cart-item-bottom">
                                     <div class="qty-stepper qty-sm">
-                                        <form method="post" action="keranjang.php" class="inline-form">
+                                        <form method="post" action="keranjang.html" class="inline-form">
                                             <input type="hidden" name="_token" value="<?= e(csrf_token()) ?>">
                                             <input type="hidden" name="action" value="update">
                                             <input type="hidden" name="varian_id" value="<?= (int) $item['varian_id'] ?>">
@@ -264,7 +262,7 @@ require __DIR__ . '/includes/header.php';
                                             <button type="submit" class="qty-btn" aria-label="Kurangi">&minus;</button>
                                         </form>
                                         <span class="qty-value"><?= (int) $item['qty'] ?></span>
-                                        <form method="post" action="keranjang.php" class="inline-form">
+                                        <form method="post" action="keranjang.html" class="inline-form">
                                             <input type="hidden" name="_token" value="<?= e(csrf_token()) ?>">
                                             <input type="hidden" name="action" value="update">
                                             <input type="hidden" name="varian_id" value="<?= (int) $item['varian_id'] ?>">
@@ -296,8 +294,8 @@ require __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="cart-actions">
-                    <a href="konfirmasi.php" class="btn btn-primary btn-block">Pesan</a>
-                    <form method="post" action="keranjang.php">
+                    <a href="konfirmasi.html" class="btn btn-primary btn-block">Pesan</a>
+                    <form method="post" action="keranjang.html">
                         <input type="hidden" name="_token" value="<?= e(csrf_token()) ?>">
                         <input type="hidden" name="action" value="clear">
                         <input type="hidden" name="back" value="<?= e($kantin['slug']) ?>">
@@ -316,7 +314,7 @@ require __DIR__ . '/includes/header.php';
             <span class="muted"><?= $cartQty ?> item</span>
             <strong><?= rupiah($cartTotal) ?></strong>
         </div>
-        <a href="konfirmasi.php" class="btn btn-primary btn-sm">Pesan</a>
+        <a href="konfirmasi.html" class="btn btn-primary btn-sm">Pesan</a>
     </div>
 <?php endif; ?>
 

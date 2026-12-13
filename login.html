@@ -79,7 +79,7 @@ require __DIR__ . '/includes/header.php';
             </div>
         <?php endif; ?>
 
-        <form method="post" action="login.php" class="login-form">
+        <form method="post" action="login.html" class="login-form">
             <input type="hidden" name="_token" value="<?= e(csrf_token()) ?>">
 
             <label for="username">Username</label>
@@ -106,7 +106,7 @@ require __DIR__ . '/includes/header.php';
             </div>
         </details>
 
-        <a href="index.php" class="back-link">&larr; Kembali ke Beranda</a>
+        <a href="index.html" class="back-link">&larr; Kembali ke Beranda</a>
     </section>
 </main>
 

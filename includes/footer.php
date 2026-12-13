@@ -1,7 +1,7 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">
-                <a class="brand" href="index.php">
+                <a class="brand" href="index.html">
                     <span class="brand-mark">K</span>
                     <span class="brand-text">KANTIN <strong>UTY</strong></span>
                 </a>
@@ -9,10 +9,10 @@
             </div>
             <div class="footer-links">
                 <h4>Navigasi</h4>
-                <a href="index.php">Home</a>
-                <a href="index.php#pilih-kantin">Pilih Kantin</a>
-                <a href="pesanan.php">Lacak Pesanan</a>
-                <a href="login.php">Login Admin</a>
+                <a href="index.html">Home</a>
+                <a href="#" data-open-kantin>Pilih Kantin</a>
+                <a href="pesanan.html">Lacak Pesanan</a>
+                <a href="login.html">Login Admin</a>
             </div>
             <div class="footer-links">
                 <h4>Informasi</h4>

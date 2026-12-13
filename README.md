@@ -9,12 +9,12 @@ Dibuat dengan **HTML + PHP native + MySQL (XAMPP)** dan tampilan **glassmorphism
 ## Fitur
 
 **Pengunjung (tanpa login)**
-- Beranda dengan daftar 6 kantin (`Kantin 1` – `Kantin 6`).
+- Beranda sederhana; daftar 6 kantin (`Kantin 1` – `Kantin 6`) ada di dropdown **Kantin** pada navbar.
 - Halaman menu per kantin: pilih varian (Panas/Dingin untuk minuman, Reguler untuk makanan), atur jumlah, lihat keranjang.
 - Satu keranjang hanya untuk satu kantin; pindah kantin otomatis mengosongkan keranjang.
 - Konfirmasi pesanan: nama, makan di tempat / bawa pulang, nomor meja, catatan.
-- Nomor antrean harian per kantin + kode pesanan (`K1-20260101-001`).
-- Lacak status pesanan dengan kode pesanan + nama pemesan.
+- Nomor antrean harian per kantin. Kode pesanan tidak dipakai; pesanan dikenali dari nama pemesan.
+- Lacak status pesanan berdasarkan nama pemesan (menampilkan pesanan terbaru dengan nama tersebut).
 - Pembayaran dilakukan langsung di kantin.
 
 **Admin (1 akun per kantin)**
@@ -39,6 +39,8 @@ Dibuat dengan **HTML + PHP native + MySQL (XAMPP)** dan tampilan **glassmorphism
    File SQL sudah membuat database `kantin_uty`, tabel, 6 kantin, dan 6 akun admin. Daftar menu sengaja dikosongkan agar bisa diisi lewat panel admin.
 4. Buka `http://localhost/KANTIN/`.
 
+Halaman publik memakai ekstensi `.html` (misalnya `index.html` dan `menu.html`), tetapi tetap dijalankan sebagai PHP melalui file `.htaccess`. Pastikan Apache mengizinkan `AllowOverride All` (bawaan XAMPP sudah mengizinkannya).
+
 Jika user/password MySQL berbeda, sesuaikan `config/config.php`:
 
 ```php
@@ -62,7 +64,7 @@ define('DB_PASS', '');
 | admin5   | `Kantin123!` | Kantin 5  |
 | admin6   | `Kantin123!` | Kantin 6  |
 
-Login di `login.php`. Setelah login, ganti password melalui menu **Akun** di panel admin.
+Login di `login.html`. Setelah login, ganti password melalui menu **Akun** di panel admin.
 
 > Untuk produksi, set `APP_DEBUG` menjadi `false` di `config/config.php`.
 
@@ -72,16 +74,17 @@ Login di `login.php`. Setelah login, ganti password melalui menu **Akun** di pan
 
 ```
 KANTIN/
-├── index.php              Beranda + daftar kantin
-├── menu.php               Menu & keranjang per kantin
-├── keranjang.php          Proses tambah/ubah/hapus keranjang
-├── konfirmasi.php         Form data pemesan
+├── .htaccess              Membuat file .html diproses sebagai PHP
+├── index.html             Beranda sederhana
+├── menu.html              Menu & keranjang per kantin
+├── keranjang.html         Proses tambah/ubah/hapus keranjang
+├── konfirmasi.html        Form data pemesan
 ├── proses_pesanan.php     Simpan pesanan + kurangi stok (transaksi)
-├── sukses.php             Halaman pesanan berhasil
-├── pesanan.php            Lacak pesanan pengunjung
-├── login.php / logout.php Autentikasi admin
+├── sukses.html            Halaman pesanan berhasil
+├── pesanan.html           Lacak pesanan pengunjung berdasarkan nama
+├── login.html / logout.html Autentikasi admin
 ├── 404.php                Halaman tidak ditemukan
-├── admin/                 Panel admin per kantin
+├── admin/                 Panel admin per kantin (tetap PHP)
 │   ├── index.php          Dashboard
 │   ├── menu.php           Daftar menu
 │   ├── menu_form.php      Tambah/ubah menu + varian + foto
@@ -104,7 +107,9 @@ KANTIN/
 ## Catatan Teknis
 
 - **Varian**: disimpan di tabel `menu_varian` (`Panas`, `Dingin`, `Reguler`). Harga dan stok bisa berbeda per varian.
+- **HTML + PHP**: halaman publik berekstensi `.html`, tetapi `SetHandler application/x-httpd-php` di `.htaccess` membuat PHP tetap berjalan di dalamnya.
 - **Antrean**: nomor per kantin per hari, dibuat di dalam transaksi dengan `SELECT ... FOR UPDATE` agar tidak bentrok.
+- **Identitas pesanan**: tidak ada kode pesanan. Pengunjung melacak pesanan dengan nama pemesan; jika ada nama yang sama, sistem menampilkan pesanan terbaru.
 - **Stok**: dikurangi saat pesanan dibuat dan dikembalikan saat pesanan dibatalkan admin.
 - **Keamanan**: password admin di-hash `password_hash`, form memakai CSRF token, query memakai prepared statement, dan setiap aksi admin diperiksa terhadap `kantin_id`.
 - **Upload foto**: maksimal 2 MB (JPG/PNG/WEBP/GIF), disimpan ke `FOTO/menu/`.
