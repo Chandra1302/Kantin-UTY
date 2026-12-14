@@ -252,6 +252,7 @@ body.page-admin {
     padding: clamp(56px, 9vw, 110px) clamp(20px, 6vw, 40px);
     min-height: 72vh;
     display: grid;
+    grid-template-columns: 1fr;
     place-items: center;
     text-align: center;
 }
