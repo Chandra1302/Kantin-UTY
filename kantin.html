@@ -1,73 +1,80 @@
-<?php
-declare(strict_types=1);
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kantin - KANTIN UTY</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KANTIN <span>UTY</span></a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kantin.html" class="active">Kantin</a>
+        <a href="menu.html">Menu</a>
+      </nav>
+    </div>
+  </header>
 
-require_once __DIR__ . '/includes/functions.php';
+  <main>
+    <div class="container">
+      <h1 class="page-title">Daftar Kantin</h1>
+      <p class="lead">Pilih kantin untuk melihat menu yang tersedia. Anda bisa ubah daftar ini langsung di file HTML.</p>
 
-$daftarKantin = kantin_list();
-
-// Jumlah menu aktif per kantin, untuk info singkat di kartu.
-$jumlahMenu = [];
-$stmt = db()->query(
-    'SELECT kantin_id, COUNT(*) AS total
-       FROM menu
-      WHERE is_active = 1
-      GROUP BY kantin_id'
-);
-foreach ($stmt->fetchAll() as $row) {
-    $jumlahMenu[(int) $row['kantin_id']] = (int) $row['total'];
-}
-
-$pageTitle = 'Pilih Kantin';
-$activeNav = 'kantin';
-$bodyClass = 'kantin';
-
-require __DIR__ . '/includes/header.php';
-?>
-
-<main id="konten" class="page-shell">
-    <header class="page-head">
-        <div>
-            <span class="eyebrow">Pilih kantin</span>
-            <h1>Mau makan di kantin mana?</h1>
-            <p class="muted">Pilih kantin di bawah, lalu langsung lihat menu dan pesan.</p>
+      <div class="grid">
+        <!-- Salin blok .card ini untuk menambah kantin -->
+        <div class="card">
+          <h3>Kantin 1</h3>
+          <p>Makanan berat dan minuman.</p>
+          <p class="meta">Jam buka: 07.00 - 16.00</p>
+          <a class="btn btn-secondary" href="menu.html#kantin-1">Lihat Menu</a>
         </div>
-        <a href="pesanan.html" class="btn btn-glass btn-sm">Lacak Pesanan</a>
-    </header>
 
-    <?php if (!$daftarKantin): ?>
-        <div class="empty-state glass">
-            <div class="empty-icon">&#127869;</div>
-            <h3>Belum ada kantin</h3>
-            <p>Data kantin belum tersedia. Hubungi pengelola untuk menambahkannya.</p>
+        <div class="card">
+          <h3>Kantin 2</h3>
+          <p>Snack dan minuman segar.</p>
+          <p class="meta">Jam buka: 07.00 - 16.00</p>
+          <a class="btn btn-secondary" href="menu.html#kantin-2">Lihat Menu</a>
         </div>
-    <?php else: ?>
-        <div class="kantin-grid kantin-grid-lg">
-            <?php foreach ($daftarKantin as $k): ?>
-                <a class="kantin-card glass" href="menu.html?kantin=<?= e($k['slug']) ?>">
-                    <div class="kantin-cover <?= $k['foto'] ? 'has-photo' : 'is-placeholder' ?>"
-                         <?php if ($k['foto']): ?>style="background-image:url('<?= e($k['foto']) ?>')"<?php endif; ?>>
-                        <?php if (!$k['foto']): ?>
-                            <span class="kantin-initial">K<?= (int) $k['id'] ?></span>
-                        <?php endif; ?>
-                        <span class="kantin-status"><span class="dot dot-green"></span> Buka</span>
-                        <span class="kantin-number"><?= str_pad((string) (int) $k['id'], 2, '0', STR_PAD_LEFT) ?></span>
-                    </div>
-                    <div class="kantin-body">
-                        <div class="kantin-title">
-                            <h3><?= e($k['nama']) ?></h3>
-                            <span class="kantin-arrow">&#8594;</span>
-                        </div>
-                        <p class="muted"><?= e($k['deskripsi'] ?: 'Kantin kampus UTY.') ?></p>
-                        <div class="kantin-meta">
-                            <span>&#128337; <?= e(format_jam($k['jam_buka'])) ?> - <?= e(format_jam($k['jam_tutup'])) ?></span>
-                            <span><?= (int) ($jumlahMenu[(int) $k['id']] ?? 0) ?> menu</span>
-                        </div>
-                        <span class="btn btn-sm btn-primary">Masuk Kantin</span>
-                    </div>
-                </a>
-            <?php endforeach; ?>
-        </div>
-    <?php endif; ?>
-</main>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+        <div class="card">
+          <h3>Kantin 3</h3>
+          <p>Menu sarapan dan kopi.</p>
+          <p class="meta">Jam buka: 07.00 - 16.00</p>
+          <a class="btn btn-secondary" href="menu.html#kantin-3">Lihat Menu</a>
+        </div>
+
+        <div class="card">
+          <h3>Kantin 4</h3>
+          <p>Aneka nasi dan lauk.</p>
+          <p class="meta">Jam buka: 07.00 - 16.00</p>
+          <a class="btn btn-secondary" href="menu.html#kantin-4">Lihat Menu</a>
+        </div>
+
+        <div class="card">
+          <h3>Kantin 5</h3>
+          <p>Mie, bakso, dan minuman.</p>
+          <p class="meta">Jam buka: 07.00 - 16.00</p>
+          <a class="btn btn-secondary" href="menu.html#kantin-5">Lihat Menu</a>
+        </div>
+
+        <div class="card">
+          <h3>Kantin 6</h3>
+          <p>Menu cepat saji.</p>
+          <p class="meta">Jam buka: 07.00 - 16.00</p>
+          <a class="btn btn-secondary" href="menu.html#kantin-6">Lihat Menu</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 KANTIN UTY</p>
+      <p>Universitas Teknologi Yogyakarta</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,57 +1,59 @@
-<?php
-declare(strict_types=1);
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - KANTIN UTY</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KANTIN <span>UTY</span></a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="kantin.html">Kantin</a>
+        <a href="menu.html">Menu</a>
+      </nav>
+    </div>
+  </header>
 
-require_once __DIR__ . '/includes/functions.php';
-require_once __DIR__ . '/includes/cart.php';
-
-$pageTitle = 'Beranda';
-$activeNav = 'home';
-$bodyClass = 'home';
-
-require __DIR__ . '/includes/header.php';
-?>
-
-<main id="konten">
-    <section class="hero">
-        <div class="hero-copy">
-            <span class="eyebrow">Kantin Kampus UTY</span>
-            <h1>Makan enak,<br><span class="text-accent">tanpa antre.</span></h1>
-            <p class="hero-lead">
-                Pilih kantin, susun pesanan, lalu datang dan bayar langsung di kantin.
-                Tanpa perlu daftar akun.
-            </p>
-            <div class="hero-actions">
-                <a href="kantin.html" class="btn btn-primary btn-lg">Pilih Kantin</a>
-                <a href="pesanan.html" class="btn btn-glass btn-lg">Lacak Pesanan</a>
-            </div>
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>Kantin UTY</h1>
+        <p>Pesan makanan dan minuman kampus dengan mudah. Pilih kantin, lihat menu, lalu bayar langsung di kantin.</p>
+        <div class="actions">
+          <a class="btn" href="kantin.html">Pilih Kantin</a>
+          <a class="btn btn-secondary" href="menu.html">Lihat Menu</a>
         </div>
-    </section>
+      </section>
 
-    <section class="section features-section" id="keunggulan">
-        <div class="section-head section-head-center">
-            <div>
-                <span class="eyebrow">Keunggulan kami</span>
-                <h2>Pesan lebih mudah, makan lebih tenang.</h2>
-            </div>
+      <section class="section">
+        <h2>Cara Pesan</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>1. Pilih Kantin</h3>
+            <p>Lihat daftar kantin yang tersedia di kampus UTY.</p>
+          </div>
+          <div class="card">
+            <h3>2. Lihat Menu</h3>
+            <p>Cek menu makanan dan minuman beserta harganya.</p>
+          </div>
+          <div class="card">
+            <h3>3. Bayar di Kantin</h3>
+            <p>Datang ke kantin, sebutkan pesanan, lalu bayar langsung.</p>
+          </div>
         </div>
-        <div class="feature-grid">
-            <article class="feature-card glass">
-                <span class="feature-icon">&#127869;</span>
-                <h3>Enam kantin pilihan</h3>
-                <p>Semua kantin kampus UTY ada dalam satu tempat, lengkap dengan menu masing-masing.</p>
-            </article>
-            <article class="feature-card glass">
-                <span class="feature-icon">&#128722;</span>
-                <h3>Pesan tanpa antre</h3>
-                <p>Susun pesanan langsung dari HP. Tanpa daftar akun, tanpa menunggu lama.</p>
-            </article>
-            <article class="feature-card glass">
-                <span class="feature-icon">&#128179;</span>
-                <h3>Bayar di kantin</h3>
-                <p>Datang, sebutkan nama pemesan, lalu bayar langsung ke kasir kantin.</p>
-            </article>
-        </div>
-    </section>
-</main>
+      </section>
+    </div>
+  </main>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 KANTIN UTY</p>
+      <p>Universitas Teknologi Yogyakarta</p>
+    </div>
+  </footer>
+</body>
+</html>
