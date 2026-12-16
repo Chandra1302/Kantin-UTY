@@ -7,32 +7,38 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Beranda - KANTIN UTY</title>
-  <link rel="stylesheet" href="CSS/style.css?v=20261216b">
+  <link rel="stylesheet" href="CSS/style.css?v=20261216f">
 </head>
-<body>
+<body class="page-home">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">KANTIN <span>UTY</span></a>
       <nav class="nav" aria-label="Navigasi utama">
         <a href="index.html" class="active">Beranda</a>
         <a href="kantin.html">Kantin</a>
-        <a href="menu.html">Menu</a>
+        <a href="menu.php">Menu</a>
         <a href="pesanan.html">Pesanan</a>
+        <a href="admin/login.php">Admin</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <div class="container">
-      <section class="hero">
-        <h1>Kantin UTY</h1>
-        <p>Pesan makanan dan minuman kampus dengan mudah. Pilih menu, tentukan jumlah, lalu bayar langsung di kantin.</p>
-        <div class="actions">
-          <a class="btn" href="menu.html">Lihat Menu</a>
-          <a class="btn btn-secondary" href="pesanan.html">Lihat Pesanan</a>
+  <main class="home-main">
+    <section class="hero hero-home">
+      <div class="hero-overlay">
+        <div class="container hero-content">
+          <p class="hero-tag">Kantin Kampus UTY</p>
+          <h1>Pesan Makan <br><span class="hero-accent">Tanpa Antrian</span></h1>
+          <p class="hero-desc">Pilih menu, tentukan jumlah, lalu bayar langsung di kantin. Praktis untuk mahasiswa UTY.</p>
+          <div class="actions">
+            <a class="btn" href="menu.php">Lihat Menu</a>
+            <a class="btn btn-secondary btn-hero-secondary" href="pesanan.html">Lihat Pesanan</a>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
+    <div class="container">
       <section class="section">
         <h2>Cara Pesan</h2>
         <div class="grid">
@@ -48,6 +54,13 @@
             <h3>3. Bayar di Kantin</h3>
             <p>Datang ke kantin, sebutkan nama, lalu bayar langsung.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card note-card">
+          <h3>Catatan Transparansi Pengembangan</h3>
+          <p style="margin:0;">Estimasi penggunaan bantuan AI dalam pengerjaan web ini: <strong>&lt; 35%</strong>. Struktur coding, alur PHP ke MySQL, dan logika JavaScript dibuat sederhana agar mudah dipahami, dipelajari, dan dikembangkan kembali.</p>
         </div>
       </section>
     </div>
