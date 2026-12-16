@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan - KANTIN UTY</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KANTIN <span>UTY</span></a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kantin.html">Kantin</a>
+        <a href="menu.html">Menu</a>
+        <a href="pesanan.html" class="active">Pesanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="page-title">Daftar Pesanan</h1>
+      <p class="lead">Pesanan yang sudah masuk (tersimpan di database).</p>
+
+      <div class="actions" style="margin-bottom:16px;">
+        <button type="button" class="btn btn-secondary" id="btn-refresh">Muat Ulang</button>
+        <a class="btn" href="menu.html">Tambah Pesanan</a>
+      </div>
+
+      <div id="riwayat-list" class="riwayat-list">
+        <p class="cart-empty">Memuat pesanan...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 KANTIN UTY</p>
+      <p>Universitas Teknologi Yogyakarta</p>
+    </div>
+  </footer>
+
+  <script src="JS/app.js"></script>
+  <script>
+    document.getElementById('btn-refresh').addEventListener('click', function () {
+      if (window.loadRiwayatPesanan) window.loadRiwayatPesanan();
+    });
+  </script>
+</body>
+</html>

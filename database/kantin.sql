@@ -1,0 +1,23 @@
+-- Database sederhana KANTIN UTY
+CREATE DATABASE IF NOT EXISTS kantin_uty CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE kantin_uty;
+
+DROP TABLE IF EXISTS pesanan_item;
+DROP TABLE IF EXISTS pesanan;
+
+CREATE TABLE pesanan (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama_pemesan VARCHAR(100) NOT NULL,
+  total INT NOT NULL DEFAULT 0,
+  tanggal DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE pesanan_item (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  pesanan_id INT NOT NULL,
+  nama_menu VARCHAR(100) NOT NULL,
+  harga INT NOT NULL,
+  qty INT NOT NULL DEFAULT 1,
+  subtotal INT NOT NULL,
+  FOREIGN KEY (pesanan_id) REFERENCES pesanan(id) ON DELETE CASCADE
+);
