@@ -1,0 +1,17 @@
+﻿flowchart TD
+    A[User buka menu.php] --> B[Lihat daftar menu per kantin]
+    B --> C[Klik tombol Pesan]
+    C --> D[Popup muncul: pilih jumlah]
+    D --> E[Klik Tambah ke Pesanan]
+    E --> F[Item masuk ke keranjang samping]
+    F --> G{Tambah menu lain?}
+    G -- Ya --> B
+    G -- Tidak --> H[Isi nama pemesan]
+    H --> I[Klik Kirim Pesanan]
+    I --> J[JS app.js kirim JSON ke api/simpan_pesanan.php]
+    J --> K{Validasi server OK?}
+    K -- Tidak --> L[Tampilkan pesan error]
+    K -- Ya --> M[Simpan ke tabel pesanan & pesanan_item]
+    M --> N[API balas sukses + id pesanan]
+    N --> O[Keranjang dikosongkan & tampil status sukses]
+    O --> P[User/Admin bisa lihat di pesanan.html]

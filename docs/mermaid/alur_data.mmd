@@ -1,0 +1,7 @@
+﻿flowchart LR
+    Browser[Browser User/Admin] -->|HTTP Request| PHP[PHP Native]
+    PHP -->|SQL Query mysqli| DB[(MySQL kantin_uty)]
+    DB -->|Hasil query| PHP
+    PHP -->|HTML / JSON| Browser
+    Browser -->|Fetch JSON| API[api/simpan_pesanan.php / api/list_pesanan.php]
+    API --> DB

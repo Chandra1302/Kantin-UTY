@@ -1,0 +1,31 @@
+﻿flowchart LR
+    U[User / Mahasiswa]
+    A[Admin Kantin]
+
+    subgraph SISTEM[Sistem Web KANTIN UTY]
+        UC1((Lihat beranda))
+        UC2((Lihat daftar kantin))
+        UC3((Lihat menu))
+        UC4((Pilih menu dan jumlah))
+        UC5((Kirim pesanan))
+        UC6((Lihat daftar pesanan))
+        UC7((Registrasi admin))
+        UC8((Login admin))
+        UC9((Kelola menu / CRUD))
+        UC10((Logout admin))
+    end
+
+    U --> UC1
+    U --> UC2
+    U --> UC3
+    U --> UC4
+    U --> UC5
+    U --> UC6
+
+    A --> UC7
+    A --> UC8
+    A --> UC9
+    A --> UC10
+
+    UC4 -. include .-> UC5
+    UC8 -. prerequisite .-> UC9

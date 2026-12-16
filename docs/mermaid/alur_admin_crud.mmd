@@ -1,0 +1,23 @@
+﻿flowchart TD
+    A[Admin buka admin/login.php] --> B{Sudah punya akun?}
+    B -- Belum --> C[Buka admin/register.php]
+    C --> D[Isi nama, username, password]
+    D --> E[password_hash lalu simpan ke tabel admin]
+    E --> A
+    B -- Sudah --> F[Input username & password]
+    F --> G{password_verify valid?}
+    G -- Tidak --> H[Tampilkan pesan error]
+    G -- Ya --> I[Set session admin]
+    I --> J[Masuk admin/index.php]
+    J --> K{Aksi}
+    K -- Tambah --> L[INSERT menu]
+    K -- Edit --> M[UPDATE menu]
+    K -- Hapus --> N[DELETE menu]
+    K -- Lihat --> O[SELECT menu]
+    L --> P[Data tampil di dashboard & menu.php]
+    M --> P
+    N --> P
+    O --> P
+    J --> Q[Logout]
+    Q --> R[Session dihancurkan]
+    R --> A

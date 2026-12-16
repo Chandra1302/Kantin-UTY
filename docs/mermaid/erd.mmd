@@ -1,0 +1,36 @@
+﻿erDiagram
+    ADMIN {
+        int id PK
+        varchar nama
+        varchar username
+        varchar password
+        datetime dibuat_pada
+    }
+
+    MENU {
+        int id PK
+        varchar kantin
+        varchar nama_menu
+        varchar deskripsi
+        int harga
+        varchar kategori
+        varchar gambar
+    }
+
+    PESANAN {
+        int id PK
+        varchar nama_pemesan
+        int total
+        datetime tanggal
+    }
+
+    PESANAN_ITEM {
+        int id PK
+        int pesanan_id FK
+        varchar nama_menu
+        int harga
+        int qty
+        int subtotal
+    }
+
+    PESANAN ||--o{ PESANAN_ITEM : memiliki
