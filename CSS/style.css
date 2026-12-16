@@ -122,6 +122,79 @@ main { padding: 28px 0 40px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .footer-inner p { margin: 0; }
 
+/* ==== Tambahan CSS: Popup Pemesanan ==== */
+.modal-dialog {
+  border: 1px solid #b9cdc2;
+  border-top: 4px solid #1f4d3a;
+}
+.modal-header {
+  background: #f7faf8;
+  border-bottom: 1px solid #d8e6de;
+}
+.modal-header h3 { color: #1f4d3a; }
+.modal-close:hover { color: #1f4d3a; }
+.modal-menu-name {
+  padding: 10px 12px;
+  background: #eef5f1;
+  border: 1px solid #d6e6dd;
+}
+.qty-control-lg { border-color: #1f4d3a; }
+.qty-control-lg .qty-btn {
+  background: #eef5f1;
+  color: #1f4d3a;
+  font-weight: 700;
+}
+.qty-control-lg .qty-btn:hover { background: #dcebe3; }
+.qty-control-lg .qty-input {
+  color: #1f4d3a;
+  font-weight: 700;
+  border-color: #1f4d3a;
+}
+.modal-footer {
+  background: #f7faf8;
+  border-top: 1px solid #d8e6de;
+}
+.modal-footer .btn { min-width: 110px; }
+
+/* ==== Tambahan CSS: Panel Pesanan (keranjang) ==== */
+.cart-box { border: 1px solid #d8e6de; }
+.cart-box h2 {
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1f4d3a;
+}
+.cart-items { background: #fcfdfc; }
+.cart-item { align-items: center; }
+.cart-item .qty-control { flex-shrink: 0; }
+.cart-total-row {
+  background: #eef5f1;
+  border-top: 1px solid #d6e6dd;
+  border-bottom: 1px solid #d6e6dd;
+  padding: 12px;
+  margin-top: 8px;
+}
+.cart-form { padding-top: 8px; }
+.form-input { border-color: #cfd8d3; }
+.order-status { padding: 8px 10px; border: 1px solid transparent; }
+.order-status.ok { background: #eef8f1; border-color: #bfe3cb; }
+.order-status.err { background: #fdf0ef; border-color: #f3c9c4; }
+.order-status.info { background: #f4f4f4; border-color: #ddd; }
+
+/* ==== Tambahan CSS: Halaman Daftar Pesanan ==== */
+.riwayat-card { border-left: 4px solid #1f4d3a; }
+.riwayat-head {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #ddd;
+}
+.riwayat-items { list-style: none; padding-left: 0; }
+.riwayat-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.riwayat-items li:last-child { border-bottom: none; }
+
 @media (max-width: 980px) {
   .menu-layout { grid-template-columns: 1fr; }
   .cart-panel { position: static; }
@@ -135,4 +208,7 @@ main { padding: 28px 0 40px; }
   .hero h1 { font-size: 1.8rem; }
   .page-title { font-size: 1.7rem; }
   .header-inner { align-items: flex-start; }
+  .modal-dialog { margin: 5vh auto; }
+  .modal-footer .btn { min-width: 0; flex: 1; }
+  .riwayat-items li { flex-direction: column; gap: 2px; }
 }
