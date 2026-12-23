@@ -1,5 +1,5 @@
 <?php
-// admin/register.php
+// admin/register.php - registrasi admin per kantin
 require __DIR__ . '/auth.php';
 
 $err = '';
@@ -11,12 +11,15 @@ if (admin_logged_in()) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $kantin = trim($_POST['kantin'] ?? '');
     $nama = trim($_POST['nama'] ?? '');
     $username = trim($_POST['username'] ?? '');
     $password = (string)($_POST['password'] ?? '');
     $password2 = (string)($_POST['password2'] ?? '');
 
-    if ($nama === '' || $username === '' || $password === '') {
+    if (!in_array($kantin, daftar_kantin(), true)) {
+        $err = 'Pilih kantin yang valid.';
+    } elseif ($nama === '' || $username === '' || $password === '') {
         $err = 'Semua field wajib diisi.';
     } elseif (strlen($username) < 4) {
         $err = 'Username minimal 4 karakter.';
@@ -36,10 +39,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $err = 'Username sudah dipakai. Pilih username lain.';
         } else {
             $hash = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = mysqli_prepare($conn, 'INSERT INTO admin (nama, username, password) VALUES (?, ?, ?)');
-            mysqli_stmt_bind_param($stmt, 'sss', $nama, $username, $hash);
+            $stmt = mysqli_prepare($conn, 'INSERT INTO admin (nama, username, password, kantin) VALUES (?, ?, ?, ?)');
+            mysqli_stmt_bind_param($stmt, 'ssss', $nama, $username, $hash, $kantin);
             if (mysqli_stmt_execute($stmt)) {
-                $ok = 'Registrasi berhasil. Silakan login.';
+                $ok = 'Registrasi berhasil untuk ' . $kantin . '. Silakan login dengan memilih kantin tersebut.';
             } else {
                 $err = 'Gagal menyimpan data admin.';
             }
@@ -78,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="auth-wrap">
         <div class="card auth-card">
           <h1 class="page-title" style="font-size:1.6rem;">Registrasi Admin</h1>
-          <p class="lead" style="margin-bottom:16px;">Buat akun admin kantin.</p>
+          <p class="lead" style="margin-bottom:16px;">Buat akun admin untuk satu kantin.</p>
 
           <?php if ($err): ?>
             <p class="order-status err" style="display:block; margin-bottom:12px;"><?php echo e($err); ?></p>
@@ -88,6 +91,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <?php endif; ?>
 
           <form method="post" action="register.php">
+            <label class="form-label" for="kantin">Kantin yang dikelola</label>
+            <select class="form-input" id="kantin" name="kantin" required>
+              <?php
+                $valK = $_POST['kantin'] ?? '';
+                foreach (daftar_kantin() as $o) {
+                  $sel = ($valK === $o) ? 'selected' : '';
+                  echo '<option value="'.e($o).'" '.$sel.'>'.e($o).'</option>';
+                }
+              ?>
+            </select>
+
             <label class="form-label" for="nama">Nama</label>
             <input class="form-input" type="text" id="nama" name="nama" required maxlength="100" value="<?php echo e($_POST['nama'] ?? ''); ?>">
 

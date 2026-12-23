@@ -1,47 +1,40 @@
 # KANTIN UTY
 
-Aplikasi web sederhana untuk daftar menu kantin dan pemesanan (PHP native + MySQL + HTML/CSS/JS basic).
+Aplikasi web sederhana untuk daftar menu, pemesanan, dan pengelolaan kantin (PHP native + MySQL + HTML/CSS/JS basic).
 
-## Fitur
-- Halaman beranda, daftar kantin, menu, dan daftar pesanan.
-- Panel **Pesanan** di samping daftar menu.
-- Popup konfirmasi saat klik **Pesan** (isi jumlah pesanan).
-- Simpan pesanan ke database MySQL (atas nama + item + total).
-- Halaman **Pesanan** menampilkan list pesanan dari database.
+## Fitur Utama
+- Halaman beranda, daftar kantin, menu lengkap (Kantin 1–6), dan daftar pesanan.
+- **Menu lengkap**: 6 kantin × 6 menu (3 makanan + 3 minuman), seluruh nama menu berbeda.
+- **Keranjang & popup jumlah** di samping daftar menu; pesanan otomatis dipisah per kantin.
+- **Login admin per kantin**: pilih Kantin + username + password. Akun Ibu Kantin 1 hanya bisa login di Kantin 1 dan hanya dapat mengedit menu serta memproses pesanan Kantin 1.
+- **Status pemesanan**: `Menunggu → Diterima → Diproses → Selesai`.
+  - Admin kantin: tombol Terima / Proses / Selesaikan untuk pesanan kantinnya.
+  - User: halaman Pesanan menampilkan keterangan kantin di bawah tanggal, status di samping nama pemesan, dan diperbarui otomatis.
 
-## Struktur
-- `index.html` - beranda
-- `kantin.html` - daftar kantin
-- `menu.html` - daftar menu + keranjang/pesanan
-- `pesanan.html` - daftar pesanan masuk
-- `CSS/style.css` - styling basic
-- `JS/app.js` - logika keranjang, popup, kirim pesanan (fetch API)
-- `api/db.php` - koneksi database
-- `api/simpan_pesanan.php` - simpan pesanan
-- `api/list_pesanan.php` - ambil daftar pesanan
-- `database/kantin.sql` - struktur database
+## Akun Demo Admin
+Pilih kantin yang sesuai di form login (`admin/login.php`):
+
+| Kantin | Username | Password |
+|---|---|---|
+| Kantin 1 | `kantin1` | `kantin123` |
+| Kantin 2 | `kantin2` | `kantin123` |
+| Kantin 3 | `kantin3` | `kantin123` |
+| Kantin 4 | `kantin4` | `kantin123` |
+| Kantin 5 | `kantin5` | `kantin123` |
+| Kantin 6 | `kantin6` | `kantin123` |
+
+Registrasi admin (`admin/register.php`) juga mewajibkan pemilihan kantin.
+
+## Struktur Singkat
+- `index.html`, `kantin.html`, `menu.php`, `pesanan.html` — halaman publik
+- `admin/` — login, registrasi, logout, dashboard CRUD menu + status pesanan per kantin
+- `api/db.php`, `api/simpan_pesanan.php`, `api/list_pesanan.php` — koneksi DB & API JSON
+- `JS/app.js`, `CSS/style.css`, `database/kantin.sql`, `img/UTY.jpeg`
 
 ## Cara Menjalankan (XAMPP)
 1. Letakkan folder di `C:\xampp\htdocs\KANTIN`.
-2. Jalankan **Apache** dan **MySQL** di XAMPP.
-3. Buat/import database:
-   - buka phpMyAdmin -> import file `database/kantin.sql`
-   - atau jalankan isi `database/kantin.sql` di SQL tab.
-4. Buka `http://localhost/KANTIN/menu.html`.
+2. Jalankan **Apache** dan **MySQL**.
+3. Import `database/kantin.sql` (phpMyAdmin atau command line MySQL).
+4. Buka `http://localhost/KANTIN/menu.php`.
 
-> Koneksi database ada di `api/db.php` (default XAMPP: user `root`, password kosong, db `kantin_uty`).
-
-## Cara Edit Menu Manual
-Edit `menu.html`, salin blok ini di dalam `.menu-grid`:
-
-```html
-<div class="card menu-card" data-nama="Nama Menu" data-harga="10000">
-  <span class="badge">Makanan</span>
-  <h3>Nama Menu</h3>
-  <p>Deskripsi menu.</p>
-  <p class="price">Rp 10.000</p>
-  <button type="button" class="btn btn-pesan">Pesan</button>
-</div>
-```
-
-Wajib isi `data-nama` dan `data-harga` (angka saja, tanpa titik).
+> Koneksi DB ada di `api/db.php` (default XAMPP: `root`, password kosong, database `kantin_uty`).

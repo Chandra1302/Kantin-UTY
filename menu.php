@@ -65,7 +65,7 @@ function kantinId($name) {
               <h2><?php echo e($kantin); ?></h2>
               <div class="menu-grid">
                 <?php foreach ($items as $m): ?>
-                  <div class="card menu-card" data-nama="<?php echo e($m['nama_menu']); ?>" data-harga="<?php echo (int)$m['harga']; ?>">
+                  <div class="card menu-card" data-kantin="<?php echo e($kantin); ?>" data-nama="<?php echo e($m['nama_menu']); ?>" data-harga="<?php echo (int)$m['harga']; ?>">
                     <?php if (!empty($m['gambar'])): ?>
                       <img class="menu-img" src="<?php echo e($m['gambar']); ?>" alt="<?php echo e($m['nama_menu']); ?>" loading="lazy">
                     <?php else: ?>
@@ -108,7 +108,7 @@ function kantinId($name) {
               <p id="order-status" class="order-status" aria-live="polite"></p>
             </div>
 
-            <p class="cart-note">Bayar langsung di kantin.</p>
+            <p class="cart-note">Pesanan dipisah per kantin. Bayar langsung di kantin.</p>
           </div>
         </aside>
       </div>
@@ -124,6 +124,7 @@ function kantinId($name) {
         <button type="button" class="modal-close" id="modal-close" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
+        <p class="modal-menu-kantin" id="modal-kantin">Kantin</p>
         <p class="modal-menu-name" id="modal-nama">Nama Menu</p>
         <p class="modal-menu-price" id="modal-harga">Rp 0</p>
 

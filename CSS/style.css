@@ -361,8 +361,35 @@ main { padding: 28px 0 40px; }
   border-bottom: 1px dashed #d8e6de;
 }
 .riwayat-head strong { color: #1f3b2f; font-size: 1.05rem; }
+.riwayat-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .riwayat-total { font-weight: 700; color: #1f4d3a; font-size: 1.1rem; }
 .riwayat-meta { color: #777; font-size: 0.85rem; margin-top: 6px; }
+.riwayat-kantin {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #eef5f1;
+  color: #1f4d3a;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* ==== Status pemesanan ==== */
+.status-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.status-menunggu { background: #fff4e5; color: #9a5b00; border: 1px solid #f2d6a2; }
+.status-diterima { background: #e8f2ff; color: #1756a9; border: 1px solid #b9d6f8; }
+.status-diproses { background: #fff0d6; color: #a15c00; border: 1px solid #f5c97a; }
+.status-selesai  { background: #e7f7ed; color: #176b3a; border: 1px solid #b4e3c6; }
+.modal-menu-kantin { margin: 0 0 4px; font-size: 0.88rem; color: #1f4d3a; font-weight: 700; }
 .riwayat-items { list-style: none; margin: 10px 0 0; padding: 0; color: #444; }
 .riwayat-items li {
   display: flex;
