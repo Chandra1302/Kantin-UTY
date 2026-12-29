@@ -98,10 +98,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $stmt = mysqli_prepare($conn, 'INSERT INTO pesanan (nama_pemesan, kantin, total, status, tanggal) VALUES (?, ?, ?, \'menunggu\', NOW())');
             $stmt2 = mysqli_prepare($conn, 'INSERT INTO pesanan_item (pesanan_id, nama_menu, harga, qty, subtotal) VALUES (?, ?, ?, ?, ?)');
+            if (!$stmt || !$stmt2) { throw new Exception('Gagal menyiapkan query.'); }
             foreach ($grup as $k => $g) {
                 $tot = $g['total'];
                 mysqli_stmt_bind_param($stmt, 'ssi', $namaPemesan, $k, $tot);
-                mysqli_stmt_execute($stmt);
+                if (!mysqli_stmt_execute($stmt)) { throw new Exception('Gagal simpan pesanan.'); }
                 $pid = mysqli_insert_id($conn);
                 foreach ($g['items'] as $it) {
                     $nm = $it['nama_menu'];
@@ -109,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $q = $it['qty'];
                     $s = $h * $q;
                     mysqli_stmt_bind_param($stmt2, 'isiii', $pid, $nm, $h, $q, $s);
-                    mysqli_stmt_execute($stmt2);
+                    if (!mysqli_stmt_execute($stmt2)) { throw new Exception('Gagal simpan item pesanan.'); }
                 }
             }
             mysqli_stmt_close($stmt);
