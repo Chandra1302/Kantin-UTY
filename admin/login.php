@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="../index.html">Beranda</a>
         <a href="../kantin.html">Kantin</a>
         <a href="../menu.php">Menu</a>
-        <a href="../pesanan.html">Pesanan</a>
+        <a href="../pesanan.php">Pesanan</a>
         <a href="login.php" class="active">Admin</a>
       </nav>
     </div>

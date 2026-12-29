@@ -282,8 +282,8 @@ main { padding: 28px 0 40px; }
 
 /* ==== Popup / modal pemesanan ==== */
 .modal { display: none; position: fixed; inset: 0; z-index: 100; }
-.modal.is-open { display: block; }
-.modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }
+.modal.is-open, .modal:target { display: block; }
+.modal-backdrop { display: block; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }
 .modal-dialog {
   position: relative;
   width: min(440px, calc(100% - 32px));
@@ -312,6 +312,9 @@ main { padding: 28px 0 40px; }
   padding: 0 4px;
 }
 .modal-close:hover { color: #f2d28a; }
+a.modal-close { text-decoration: none; display: inline-block; }
+a.qty-btn { display: inline-block; text-align: center; line-height: 30px; text-decoration: none; color: #1f4d3a; border-radius: 4px; }
+.cart-item-sub { margin: 0 0 10px; font-size: 0.78rem; color: #666; text-align: right; }
 .modal-body { padding: 20px; background: #fff; }
 .modal-menu-name {
   margin: 0 0 6px;

@@ -53,7 +53,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $deskripsi = trim($_POST['deskripsi'] ?? '');
     $harga = (int)($_POST['harga'] ?? 0);
     $kategori = trim($_POST['kategori'] ?? 'Makanan');
-    $gambar = trim($_POST['gambar'] ?? '');
+    // Simpan NAMA FILE SAJA (tanpa URL/path folder); foto ditaruh di folder img/
+    $gambarRaw = trim($_POST['gambar'] ?? '');
+    $gambar = $gambarRaw !== '' ? basename($gambarRaw) : '';
     if ($kategori !== 'Minuman') $kategori = 'Makanan';
 
     if ($nama_menu === '' || $harga < 0) {
@@ -151,7 +153,7 @@ function next_status_action($status) {
         <a href="../index.html">Beranda</a>
         <a href="../kantin.html">Kantin</a>
         <a href="../menu.php">Menu</a>
-        <a href="../pesanan.html">Pesanan</a>
+        <a href="../pesanan.php">Pesanan</a>
         <a href="index.php" class="active">Admin</a>
       </nav>
     </div>
@@ -163,7 +165,7 @@ function next_status_action($status) {
       <p class="lead">Halo, <strong><?php echo e($_SESSION['admin_nama']); ?></strong>. Anda login sebagai pengelola <strong><?php echo e($kantinSaya); ?></strong> — hanya dapat mengedit menu dan memproses pesanan <?php echo e($kantinSaya); ?>.</p>
       <div class="actions" style="margin-bottom:18px;">
         <a class="btn btn-secondary" href="../menu.php">Lihat Menu Publik</a>
-        <a class="btn btn-secondary" href="../pesanan.html">Lihat Daftar Pesanan</a>
+        <a class="btn btn-secondary" href="../pesanan.php">Lihat Daftar Pesanan</a>
         <a class="btn btn-secondary" href="logout.php">Logout</a>
       </div>
 
@@ -198,8 +200,9 @@ function next_status_action($status) {
                 <option value="Minuman" <?php echo $kat==='Minuman'?'selected':''; ?>>Minuman</option>
               </select>
 
-              <label class="form-label" for="gambar">Link Gambar (URL) / path lokal</label>
-              <input class="form-input" type="text" id="gambar" name="gambar" maxlength="255" placeholder="https://... atau img/nama.jpg" value="<?php echo e($edit['gambar'] ?? ''); ?>">
+              <label class="form-label" for="gambar">Nama File Foto</label>
+              <input class="form-input" type="text" id="gambar" name="gambar" maxlength="255" placeholder="contoh: ayam-geprek.jpg" value="<?php echo e($edit['gambar'] ?? ''); ?>">
+              <p class="muted" style="margin:-4px 0 12px; font-size:0.85rem;">Isi <strong>nama file foto</strong> saja (bukan link). Letakkan file foto di folder <code>img/</code>, sama seperti <code>img/UTY.jpeg</code>.</p>
 
               <div class="actions" style="margin-top:14px;">
                 <button type="submit" class="btn"><?php echo $edit ? 'Simpan Perubahan' : 'Tambah Menu'; ?></button>
@@ -235,7 +238,7 @@ function next_status_action($status) {
                       <td>Rp <?php echo number_format((int)$m['harga'], 0, ',', '.'); ?></td>
                       <td>
                         <?php if (!empty($m['gambar'])): ?>
-                          <img class="admin-thumb" src="<?php echo e($m['gambar']); ?>" alt="<?php echo e($m['nama_menu']); ?>" loading="lazy">
+                          <img class="admin-thumb" src="../img/<?php echo e($m['gambar']); ?>" alt="<?php echo e($m['nama_menu']); ?>" loading="lazy">
                         <?php else: ?>
                           <span class="muted">-</span>
                         <?php endif; ?>
