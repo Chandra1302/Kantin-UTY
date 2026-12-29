@@ -179,7 +179,6 @@ foreach ($cart as $it) $cartTotal += $it['harga'] * $it['qty'];
   <main>
     <div class="container" id="menu-awal">
       <h1 class="page-title">Menu Kantin</h1>
-      <p class="lead">Pilih menu, tentukan jumlah pada popup, lalu kirim pesanan. (Murni HTML + PHP native, tanpa JavaScript.)</p>
 
       <div class="menu-layout">
         <!-- ==================== DAFTAR MENU ==================== -->
