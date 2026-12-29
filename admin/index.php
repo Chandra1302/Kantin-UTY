@@ -202,7 +202,7 @@ function next_status_action($status) {
 
               <label class="form-label" for="gambar">Nama File Foto</label>
               <input class="form-input" type="text" id="gambar" name="gambar" maxlength="255" placeholder="contoh: ayam-geprek.jpg" value="<?php echo e($edit['gambar'] ?? ''); ?>">
-              <p class="muted" style="margin:-4px 0 12px; font-size:0.85rem;">Isi <strong>nama file foto</strong> saja (bukan link). Letakkan file foto di folder <code>img/</code>, sama seperti <code>img/UTY.jpeg</code>.</p>
+              <p class="muted" style="margin:-4px 0 12px; font-size:0.85rem;">Isi <strong>nama file foto</strong></p>
 
               <div class="actions" style="margin-top:14px;">
                 <button type="submit" class="btn"><?php echo $edit ? 'Simpan Perubahan' : 'Tambah Menu'; ?></button>
@@ -309,8 +309,8 @@ function next_status_action($status) {
       </section>
 
       <div class="card" style="margin-top:20px;">
-        <h2 style="margin:0 0 8px; font-size:1.1rem; color:#1f3b2f;">Catatan transparansi</h2>
-        <p style="margin:0; color:#444;">Estimasi penggunaan bantuan AI pada proyek ini: <strong>&lt; 35%</strong> (struktur kode, alur PHP-MySQL, dan logika JS dibuat sederhana agar mudah dipahami dan dikembangkan kembali secara manual).</p>
+        <h2 style="margin:0 0 8px; font-size:1.1rem; color:#1f3b2f;">Admin Kantin UTY</h2>
+        <p style="margin:0; color:#444;">Buat Edit Tambah dan Hapus menu makanan dan minuman dengan mudah dan cepat. <strong></strong></p>
       </div>
     </div>
   </main>

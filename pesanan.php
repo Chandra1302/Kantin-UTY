@@ -64,7 +64,7 @@ $pesanan = array_values($pesanan);
   <main>
     <div class="container">
       <h1 class="page-title">Daftar Pesanan</h1>
-      <p class="lead">Pesanan yang sudah masuk. Lihat kantin tujuan di bawah tanggal dan status pemesanan di samping nama (otomatis diperbarui tiap 10 detik).</p>
+      <p class="lead">Pesanan yang sudah masuk. Lihat kantin tujuan di bawah tanggal dan status pemesanan di samping nama.</p>
 
       <?php if ($baru): ?>
         <p class="order-status ok" style="display:block; margin-bottom:12px;">Pesanan berhasil dikirim. Pantau status pesanan di bawah ini.</p>
